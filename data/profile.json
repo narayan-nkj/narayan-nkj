@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-05 05:24 UTC",
+  "generatedAtUtc": "2026-12-05 14:40 UTC",
   "lastSyncDate": "2026-12-05",
   "includesPrivateCount": false,
   "publicRepos": 9,
@@ -1718,7 +1718,7 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 885820,
+      "bytes": 886396,
       "percent": 14.6
     },
     {
@@ -1737,8 +1737,20 @@
       "percent": 0.7
     }
   ],
-  "totalLanguageBytes": 6086992,
+  "totalLanguageBytes": 6087568,
   "recentEvents": [
+    {
+      "date": "2026-12-05",
+      "kind": "PUSH",
+      "repo": "narayan-nkj",
+      "summary": "pushed to main"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "PUSH",
+      "repo": "narayan-nkj",
+      "summary": "pushed to main"
+    },
     {
       "date": "2026-11-29",
       "kind": "PUSH",
