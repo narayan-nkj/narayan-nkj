@@ -1,9 +1,12 @@
 <div align="center">
 
+<a href="https://narayan-nkj.github.io/narayan-nkj/" title="Open Interactive GitHub City (Pan, Zoom & Inspect Repos)">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=6c165559">
-  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=c36d306a" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
+  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-light.svg?v=c36d306a" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
 </picture>
+</a>
+<p align="center"><sub>Click the city to <a href="https://narayan-nkj.github.io/narayan-nkj/"><b>pan, zoom &amp; explore repositories interactively &nearr;</b></a></sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-dark.svg?v=d452edd2">
