@@ -209,11 +209,12 @@ export function renderMonoText(
     `font-weight="${weight}"`,
   ];
   if (fillOpacity < 1) attrs.push(`fill-opacity="${fillOpacity}"`);
-  if (letterSpacingEm) attrs.push(`letter-spacing="${letterSpacingEm}em"`);
-  if (anchor !== 'start') attrs.push(`text-anchor="${anchor}"`);
   if (exactTextLength && m.advanceWidth > 0) {
     attrs.push(`textLength="${m.advanceWidth.toFixed(1)}"`, `lengthAdjust="spacingAndGlyphs"`);
+  } else if (letterSpacingEm) {
+    attrs.push(`letter-spacing="${letterSpacingEm}em"`);
   }
+  if (anchor !== 'start') attrs.push(`text-anchor="${anchor}"`);
   if (className) attrs.push(`class="${className}"`);
 
   return {

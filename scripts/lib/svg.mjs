@@ -27,6 +27,7 @@ export function optimizeSvg(svgContent) {
             inlineStyles: false,
             minifyStyles: false,
             removeUselessDefs: false,
+            convertPathData: false,
           },
         },
       },

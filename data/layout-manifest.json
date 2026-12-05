@@ -1,0 +1,408 @@
+{
+  "svgs": [
+    "hero.svg",
+    "ticker.svg"
+  ],
+  "texts": [
+    {
+      "file": "hero.svg",
+      "text": "NKJ",
+      "fontKey": "displayBlack",
+      "fontSize": 520,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 520
+      },
+      "box": {
+        "x": 765,
+        "y": 72,
+        "w": 796.6399999999999,
+        "h": 421.2
+      },
+      "decorative": true
+    },
+    {
+      "file": "hero.svg",
+      "text": "// OPERATOR_FILE · NKJ",
+      "fontKey": "monoMedium",
+      "fontSize": 20,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 40,
+        "y": 40,
+        "w": 675,
+        "h": 440
+      },
+      "box": {
+        "x": 94,
+        "y": 57.4,
+        "w": 322.8000000000001,
+        "h": 18.8
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "NARAYAN",
+      "fontKey": "displayBlack",
+      "fontSize": 136,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 40,
+        "y": 40,
+        "w": 675,
+        "h": 440
+      },
+      "box": {
+        "x": 72,
+        "y": 79.19999999999999,
+        "w": 468.79200000000003,
+        "h": 108.80000000000001
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "KUMAR JHA",
+      "fontKey": "displayBlack",
+      "fontSize": 136,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 40,
+        "y": 40,
+        "w": 675,
+        "h": 440
+      },
+      "box": {
+        "x": 72,
+        "y": 201.2,
+        "w": 609.144,
+        "h": 110.16000000000001
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "ACOUSTIC INTELLIGENCE & VERIFICATION",
+      "fontKey": "monoBold",
+      "fontSize": 26,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 40,
+        "y": 40,
+        "w": 675,
+        "h": 440
+      },
+      "box": {
+        "x": 72,
+        "y": 354.76,
+        "w": 597.9999999999997,
+        "h": 19.500000000000004
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "BS DATA SCIENCE @ IIT MADRAS · CSE @ BPPIMT",
+      "fontKey": "monoRegular",
+      "fontSize": 22,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 40,
+        "y": 40,
+        "w": 675,
+        "h": 440
+      },
+      "box": {
+        "x": 72,
+        "y": 395.72,
+        "w": 604.5600000000001,
+        "h": 20.24
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "CLASS // SENTINEL",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 72,
+        "y": 426,
+        "w": 244,
+        "h": 48
+      },
+      "box": {
+        "x": 100,
+        "y": 442.72,
+        "w": 193.92000000000002,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "ONLINE · IST",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 963,
+        "y": 36,
+        "w": 193,
+        "h": 50
+      },
+      "box": {
+        "x": 999,
+        "y": 55.16,
+        "w": 136.31999999999996,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "N",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 939.2,
+        "y": 86.32,
+        "w": 9.6,
+        "h": 11.68
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "S",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 939.2,
+        "y": 437.16,
+        "w": 9.6,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "E",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 1116,
+        "y": 262.32,
+        "w": 9.6,
+        "h": 11.68
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "W",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 762.4,
+        "y": 262.32,
+        "w": 9.6,
+        "h": 11.68
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "SAGAR",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#FF4655",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 1011.0376761540161,
+        "y": 176.59816759938573,
+        "w": 53.12,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "CLAIMCHECK",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 1017.5722266858428,
+        "y": 294.96195252058413,
+        "w": 107.51999999999997,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "NCPOR",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 995.9559384625821,
+        "y": 365.0045917114802,
+        "w": 53.12,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "PHANTOMDEPS",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 764.1542528806914,
+        "y": 337.4314566750639,
+        "w": 118.39999999999996,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "TASKFLOW",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 785.1914978894584,
+        "y": 235.68675164771798,
+        "w": 85.75999999999998,
+        "h": 12
+      }
+    },
+    {
+      "file": "hero.svg",
+      "text": "PORTFOLIO",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 40,
+        "w": 460,
+        "h": 440
+      },
+      "box": {
+        "x": 786.6570712191238,
+        "y": 165.80165997123586,
+        "w": 96.63999999999997,
+        "h": 12
+      }
+    },
+    {
+      "file": "ticker.svg",
+      "text": "LAST SYNC 2026-12-05 · 1,715 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 40,
+        "y": 0,
+        "w": 1120,
+        "h": 56
+      },
+      "box": {
+        "x": 77.82000000000016,
+        "y": 19.06,
+        "w": 1044.3599999999997,
+        "h": 17.82
+      }
+    }
+  ]
+}
