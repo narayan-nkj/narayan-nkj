@@ -72,8 +72,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-dark.svg?v=b489446f">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-light.svg?v=2eb00667" alt="GitHub Arc Reactor powering 52-week Contribution Graph" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-dark.svg?v=acc0765c">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-light.svg?v=196660c3" alt="GitHub Arc Reactor powering 52-week Contribution Graph" width="100%">
   </picture>
 </div>
 
@@ -83,14 +83,14 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=07e2697a">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=9aed0a8d" alt="GitHub Metrics with Activity Grade Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=1c71f4ca">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=8fb88cea" alt="GitHub Metrics with Activity Grade Ring" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=62852439">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=93c2aea1" alt="Contribution Streak with Flame Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=c3aedcf4">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=769bbc88" alt="Contribution Streak with Flame Ring" width="100%">
       </picture>
     </td>
   </tr>
