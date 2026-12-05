@@ -17,7 +17,7 @@
     <text class="mono" x="180" y="0" font-size="13" font-weight="700" fill="#0f172a">0</text>
 
     <text class="sans" x="0" y="28" font-size="13" fill="#64748b">Commits (Past Year):</text>
-    <text class="mono" x="180" y="28" font-size="13" font-weight="700" fill="#0f172a">1,685</text>
+    <text class="mono" x="180" y="28" font-size="13" font-weight="700" fill="#0f172a">1,571</text>
 
     <text class="sans" x="0" y="56" font-size="13" fill="#64748b">Pull Requests:</text>
     <text class="mono" x="180" y="56" font-size="13" font-weight="700" fill="#0f172a">11</text>

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=6c165559">
-  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=c36d306a" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=2dcbb778">
+  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=7aa8824b" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
 </picture>
 
 <picture>
@@ -74,14 +74,14 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=6375d21b">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=5060fb23" alt="GitHub Metrics with Activity Grade Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=4d3838d2">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=0777b948" alt="GitHub Metrics with Activity Grade Ring" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=4472040d">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=fe768d5a" alt="Contribution Streak with Flame Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=d62cfbcb">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=f9d94a8c" alt="Contribution Streak with Flame Ring" width="100%">
       </picture>
     </td>
   </tr>
@@ -89,8 +89,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg?v=8d35cdf5">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg?v=87a70178" alt="Most Used Languages Bar Chart" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg?v=e0e40076">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg?v=50776c6c" alt="Most Used Languages Bar Chart" width="100%">
   </picture>
 </div>
 
@@ -113,8 +113,8 @@
     <td width="50%" align="center" valign="top">
       <h3>🏆 Top Contributed Repo</h3>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg?v=5eb8e436">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg?v=1cf327c9" alt="Top Contributed Repositories" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg?v=9ade07de">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg?v=55910b7e" alt="Top Contributed Repositories" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
