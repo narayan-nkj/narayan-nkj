@@ -4547,7 +4547,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "49.6%",
+      "text": "48.2%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4591,7 +4591,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "23.1%",
+      "text": "22.8%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4635,7 +4635,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "12.6%",
+      "text": "14.6%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4649,9 +4649,9 @@
       },
       "box": {
         "x": 442,
-        "y": 122.16,
+        "y": 122.24,
         "w": 50.56,
-        "h": 12
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -4679,7 +4679,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "8.9%",
+      "text": "8.8%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4723,7 +4723,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "5.0%",
+      "text": "4.9%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -5009,7 +5009,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-05 05:18 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-05 05:23 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",

@@ -227,8 +227,7 @@ async function main() {
   const hh = String(now.getUTCHours()).padStart(2, '0');
   const min = String(now.getUTCMinutes()).padStart(2, '0');
 
-  const payload = {
-    generatedAtUtc: `${yyyy}-${mm}-${dd} ${hh}:${min} UTC`,
+  const nextCore = {
     lastSyncDate: `${yyyy}-${mm}-${dd}`,
     includesPrivateCount: hasPrivateScope,
     publicRepos,
@@ -242,8 +241,32 @@ async function main() {
     recentEvents,
   };
 
+  const outPath = path.join(ROOT, 'data', 'profile.json');
+  const forceSync = process.env.FORCE_SYNC === 'true';
+  let prevData = null;
+  if (fs.existsSync(outPath)) {
+    try {
+      prevData = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    } catch {
+      prevData = null;
+    }
+  }
+
+  if (prevData && !forceSync) {
+    const { generatedAtUtc: _prevTs, ...prevCore } = prevData;
+    if (JSON.stringify(prevCore) === JSON.stringify(nextCore)) {
+      console.log('[OK] Telemetry unchanged since last sync; skipping timestamp bump.');
+      return;
+    }
+  }
+
+  const payload = {
+    generatedAtUtc: `${yyyy}-${mm}-${dd} ${hh}:${min} UTC`,
+    ...nextCore,
+  };
+
   fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'data', 'profile.json'), JSON.stringify(payload, null, 2), 'utf8');
+  fs.writeFileSync(outPath, JSON.stringify(payload, null, 2), 'utf8');
   console.log(`[OK] Updated data/profile.json: ${totalCommits12Mo} commits/12mo, ${publicRepos} repos, ${currentStreak}d/${longestStreak}d streaks, ${recentEvents.length} recent public ops.`);
 }
 

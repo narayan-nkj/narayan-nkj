@@ -114,7 +114,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/languages.svg" alt="Language distribution across public non-fork repositories: Python 49.6%, TypeScript 23.1%, JavaScript 12.6%, HTML 8.9%, CSS 5%, OTHER 0.7%" width="100%">
+  <img src="./assets/languages.svg" alt="Language distribution across public non-fork repositories: Python 48.2%, TypeScript 22.8%, JavaScript 14.6%, HTML 8.8%, CSS 4.9%, OTHER 0.7%" width="100%">
 </p>
 
 <p align="center">
@@ -137,5 +137,5 @@
 </p>
 
 <p align="center">
-  <img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-05 05:18 UTC." width="100%">
+  <img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-05 05:23 UTC." width="100%">
 </p>

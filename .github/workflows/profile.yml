@@ -2,17 +2,14 @@ name: Sync Profile Assets
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    # Check every 30 minutes at off-peak odd minutes so activity across any repo updates automatically
+    - cron: '7,37 * * * *'
   push:
     branches:
       - main
       - redesign
-    paths:
-      - 'scripts/**'
-      - 'profile.config.json'
-      - 'tokens.json'
-      - 'README.tpl.md'
-      - '.github/workflows/profile.yml'
+  repository_dispatch:
+    types: [profile-sync]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +21,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -47,6 +45,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || github.event_name == 'push' }}
         run: node scripts/fetch.mjs
 
       - name: Build SVGs and assemble README
@@ -65,4 +64,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/ data/ README.md
           git commit -m "chore(profile): sync [skip ci]"
-          git push origin HEAD:${{ github.ref_name }}
+          for i in 1 2 3; do
+            git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep 2
+          done
+          echo "Failed to push after retries."
+          exit 1

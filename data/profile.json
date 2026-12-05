@@ -1,7 +1,7 @@
 {
-  "generatedAtUtc": "2026-12-05 05:18 UTC",
+  "generatedAtUtc": "2026-12-05 05:23 UTC",
   "lastSyncDate": "2026-12-05",
-  "includesPrivateCount": false,
+  "includesPrivateCount": true,
   "publicRepos": 9,
   "totalCommits12Mo": 1723,
   "publicCommitContributions": 1699,
@@ -1468,11 +1468,11 @@
         },
         {
           "date": "2026-10-15",
-          "contributionCount": 2
+          "contributionCount": 0
         },
         {
           "date": "2026-10-16",
-          "contributionCount": 42
+          "contributionCount": 44
         },
         {
           "date": "2026-10-17",
@@ -1708,28 +1708,28 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 2978820,
-      "percent": 49.6
+      "bytes": 2933684,
+      "percent": 48.2
     },
     {
       "name": "TypeScript",
       "bytes": 1389146,
-      "percent": 23.1
+      "percent": 22.8
     },
     {
       "name": "JavaScript",
-      "bytes": 757495,
-      "percent": 12.6
+      "bytes": 885820,
+      "percent": 14.6
     },
     {
       "name": "HTML",
       "bytes": 535909,
-      "percent": 8.9
+      "percent": 8.8
     },
     {
       "name": "CSS",
       "bytes": 300757,
-      "percent": 5
+      "percent": 4.9
     },
     {
       "name": "OTHER",
@@ -1737,7 +1737,7 @@
       "percent": 0.7
     }
   ],
-  "totalLanguageBytes": 6003803,
+  "totalLanguageBytes": 6086992,
   "recentEvents": [
     {
       "date": "2026-11-29",
