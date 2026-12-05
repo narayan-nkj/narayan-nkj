@@ -4,6 +4,12 @@
   "min_stars_to_show": 5,
   "huggingface_dataset": "narayan-nkj/sagar-sss",
   "enable_profile_status": false,
+  "comms": {
+    "portfolio": "https://narayan-nkj.vercel.app",
+    "linkedin": "https://www.linkedin.com/in/narayan-nkj",
+    "email": "narayan.nkj@gmail.com",
+    "instagram": "https://www.instagram.com/narayan.mindmaster"
+  },
   "allowed_url_hosts": [
     "github.com",
     "huggingface.co",
