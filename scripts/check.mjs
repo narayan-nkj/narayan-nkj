@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { ROOT, loadTokens, contrastRatio } from './lib/tokens.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -225,7 +226,23 @@ if (!skipReadme) {
           }
         }
       } catch (err) {
-        fail(`README link check failed for ${url}: ${err.message}`);
+        if (err?.cause?.code === 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY') {
+          try {
+            const code = execFileSync(
+              'curl',
+              ['-sSL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '15', url],
+              { encoding: 'utf8' },
+            ).trim();
+            const num = Number.parseInt(code, 10);
+            if (!num || (num >= 400 && num !== 405 && num !== 999)) {
+              fail(`README link returned HTTP ${code}: ${url}`);
+            }
+          } catch (curlErr) {
+            fail(`README link check failed for ${url}: ${curlErr.message}`);
+          }
+        } else {
+          fail(`README link check failed for ${url}: ${err.message}`);
+        }
       }
     }
   }
