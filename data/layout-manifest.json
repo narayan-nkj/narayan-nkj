@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-05 · 1,715 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-05 · 1,723 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -917,7 +917,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "1,715",
+      "text": "1,723",
       "fontKey": "displayBlack",
       "fontSize": 78,
       "kind": "outlined",
@@ -930,10 +930,10 @@
         "h": 192
       },
       "box": {
-        "x": 115.719,
-        "y": 83.6,
-        "w": 146.562,
-        "h": 73.476
+        "x": 107.724,
+        "y": 82.82,
+        "w": 162.552,
+        "h": 74.256
       }
     },
     {
@@ -3997,7 +3997,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "1,715",
+      "text": "1,723",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4010,10 +4010,10 @@
         "h": 306
       },
       "box": {
-        "x": 651.114,
-        "y": 26.799999999999997,
-        "w": 63.88600000000001,
-        "h": 32.028000000000006
+        "x": 644.144,
+        "y": 26.459999999999997,
+        "w": 70.856,
+        "h": 32.368
       },
       "paddingOverride": 8
     },
@@ -5009,7 +5009,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-05 05:13 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-05 05:18 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
