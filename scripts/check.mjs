@@ -226,21 +226,17 @@ if (!skipReadme) {
           }
         }
       } catch (err) {
-        if (err?.cause?.code === 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY') {
-          try {
-            const code = execFileSync(
-              'curl',
-              ['-sSL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '15', url],
-              { encoding: 'utf8' },
-            ).trim();
-            const num = Number.parseInt(code, 10);
-            if (!num || (num >= 400 && num !== 405 && num !== 999)) {
-              fail(`README link returned HTTP ${code}: ${url}`);
-            }
-          } catch (curlErr) {
-            fail(`README link check failed for ${url}: ${curlErr.message}`);
+        try {
+          const code = execFileSync(
+            'curl',
+            ['-sSL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '15', url],
+            { encoding: 'utf8' },
+          ).trim();
+          const num = Number.parseInt(code, 10);
+          if (!num || (num >= 400 && num !== 405 && num !== 999)) {
+            fail(`README link returned HTTP ${code}: ${url}`);
           }
-        } else {
+        } catch (curlErr) {
           fail(`README link check failed for ${url}: ${err.message}`);
         }
       }

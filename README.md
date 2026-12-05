@@ -131,6 +131,8 @@
 
 <p align="center">
   <a href="https://narayan-nkj.vercel.app"><img src="./assets/btn-portfolio.svg" alt="Portfolio website" width="180"></a>
+  <a href="https://www.linkedin.com/in/narayan-nkj"><img src="./assets/btn-linkedin.svg" alt="LinkedIn profile" width="180"></a>
+  <a href="mailto:narayan.nkj@gmail.com"><img src="./assets/btn-email.svg" alt="Send email" width="180"></a>
   <a href="https://www.instagram.com/narayan.mindmaster"><img src="./assets/btn-instagram.svg" alt="Instagram profile" width="180"></a>
 </p>
 

@@ -6,8 +6,8 @@
   "enable_profile_status": false,
   "comms": {
     "portfolio": "https://narayan-nkj.vercel.app",
-    "linkedin": "",
-    "email": "",
+    "linkedin": "https://www.linkedin.com/in/narayan-nkj",
+    "email": "narayan.nkj@gmail.com",
     "instagram": "https://www.instagram.com/narayan.mindmaster"
   },
   "allowed_url_hosts": [
