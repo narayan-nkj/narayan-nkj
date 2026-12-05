@@ -2,47 +2,28 @@
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .city-beacon { animation: none !important; }
+        .hud-beacon { animation: none !important; }
       }
-      .city-beacon {
-        animation: blinkBeacon 2.2s steps(2, start) infinite;
-      }
-      @keyframes blinkBeacon {
-        to { visibility: hidden; }
-      }
+      .hud-beacon { animation: blinkBeacon 2.2s steps(2, start) infinite; }
+      @keyframes blinkBeacon { to { visibility: hidden; } }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     </style>
   </defs>
 
-  <rect width="1280" height="120" fill="#e6ebf2" rx="8"/>
-  <path d="M8,22V8H22 M1258,8H1272V22 M8,98V112H22 M1258,112H1272V98" fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#d97706"/><rect x="1270" y="7" width="3" height="3" fill="#d97706"/><rect x="7" y="110" width="3" height="3" fill="#d97706"/><rect x="1270" y="110" width="3" height="3" fill="#d97706"/>
+  <rect width="1280" height="120" fill="#f8fafc" rx="10" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M8,22V8H22 M1258,8H1272V22 M8,98V112H22 M1258,112H1272V98" fill="none" stroke="#0284c7" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#d97706"/><rect x="1270" y="7" width="3" height="3" fill="#d97706"/><rect x="7" y="110" width="3" height="3" fill="#d97706"/><rect x="1270" y="110" width="3" height="3" fill="#d97706"/>
 
-  <!-- Architectural Isometric Skyline Silhouette -->
-  <polygon points="0,120 0,88 45,76 90,88 90,120" fill="#cbd5e1"/>
-  <polygon points="110,120 110,72 155,60 200,72 200,120" fill="#94a3b8"/>
-  <polygon points="220,120 220,92 270,82 320,92 320,120" fill="#cbd5e1"/>
-  <polygon points="360,120 360,64 395,52 430,64 430,120" fill="#94a3b8"/>
-  <rect x="380" y="58" width="30" height="5" fill="#2563eb"/>
+  <polyline points="40,86.4 56,87.9 72,87.7 88,86.1 104,83.2 120,79.4 136,75.4 152,71.9 168,69.3 184,68.1 200,68.4 216,70.3 232,73.4 248,77.2 264,81.1 280,84.6 296,87.0 312,88.0 328,87.4 344,85.3 360,82.1 376,78.2 392,74.3 408,71.0 424,68.8 440,68.0 456,68.8 472,71.1 488,74.4 504,78.3 520,82.2 536,85.4 552,87.4 568,88.0 584,86.9 600,84.5 616,81.0 632,77.1 648,73.3 664,70.2 680,68.4 696,68.1 712,69.3 728,72.0 744,75.5 760,79.5 776,83.2 792,86.1 808,87.8 824,87.8 840,86.4 856,83.6 872,79.9 888,75.9 904,72.3 920,69.5 936,68.1 952,68.3 968,70.0 984,72.9 1000,76.7 1016,80.6 1032,84.2 1048,86.8 1064,87.9 1080,87.6 1096,85.7 1112,82.6 1128,78.7 1144,74.8 1160,71.4 1176,69.0 1192,68.0 1208,68.6 1224,70.7 1240,74.0" fill="none" stroke="#0284c7" stroke-width="1.3" opacity="0.45"/>
+  <polyline points="40,71.6 56,73.3 72,75.7 88,78.4 104,81.1 120,83.3 136,84.7 152,85.0 168,84.2 184,82.4 200,80.0 216,77.2 232,74.5 248,72.4 264,71.2 280,71.1 296,72.0 312,73.9 328,76.4 344,79.2 360,81.8 376,83.8 392,84.9 408,84.9 424,83.8 440,81.8 456,79.2 472,76.4 488,73.9 504,72.0 520,71.1 536,71.2 552,72.5 568,74.6 584,77.2 600,80.0 616,82.5 632,84.2 648,85.0 664,84.6 680,83.3 696,81.0 712,78.3 728,75.6 744,73.2 760,71.6 776,71.0 792,71.5 808,73.0 824,75.3 840,78.1 856,80.8 872,83.1 888,84.5 904,85.0 920,84.3 936,82.7 952,80.3 968,77.5 984,74.8 1000,72.7 1016,71.3 1032,71.0 1048,71.8 1064,73.6 1080,76.1 1096,78.9 1112,81.5 1128,83.6 1144,84.8 1160,84.9 1176,83.9 1192,82.0 1208,79.5 1224,76.7 1240,74.1" fill="none" stroke="#2563eb" stroke-width="1.1" opacity="0.35"/>
+  <line x1="60" y1="78" x2="1220" y2="78" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="4 8"/>
 
-  <polygon points="850,120 850,68 885,56 920,68 920,120" fill="#94a3b8"/>
-  <rect x="870" y="62" width="30" height="5" fill="#059669"/>
-  <polygon points="945,120 945,86 995,74 1045,86 1045,120" fill="#cbd5e1"/>
-  <polygon points="1070,120 1070,62 1105,50 1140,62 1140,120" fill="#94a3b8"/>
-  <rect x="1090" y="56" width="30" height="5" fill="#db2777"/>
-  <polygon points="1165,120 1165,88 1220,76 1280,88 1280,120" fill="#cbd5e1"/>
+  <circle class="hud-beacon" cx="640" cy="78" r="3.5" fill="#d97706"/>
+  <circle cx="640" cy="78" r="9" fill="none" stroke="#0284c7" stroke-width="1" opacity="0.6"/>
 
-  <line x1="0" y1="118" x2="1280" y2="118" stroke="#2563eb" stroke-width="1.5" opacity="0.45"/>
-
-  <!-- Beacons -->
-  <circle class="city-beacon" cx="395" cy="46" r="2.5" fill="#2563eb"/>
-  <circle class="city-beacon" cx="885" cy="50" r="2.5" fill="#059669"/>
-  <circle class="city-beacon" cx="1105" cy="44" r="2.5" fill="#db2777"/>
-
-  <!-- Tagline Quote -->
   <text class="mono" x="640" y="34" font-size="11" fill="#334155" text-anchor="middle">
     "The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality."
   </text>
-  <text class="mono" x="640" y="96" font-size="9.5" fill="#2563eb" text-anchor="middle" letter-spacing="1.5">
-    NARAYAN-NKJ // GITHUB CITY ARCHITECTURE
+  <text class="mono" x="640" y="104" font-size="9" font-weight="700" fill="#0284c7" text-anchor="middle" letter-spacing="1.5">
+    NARAYAN-NKJ // UPLINK STANDBY
   </text>
 </svg>

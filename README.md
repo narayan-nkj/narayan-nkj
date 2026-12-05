@@ -1,12 +1,9 @@
 <div align="center">
 
-<a href="https://narayan-nkj.github.io/narayan-nkj/" title="Open Interactive GitHub City (Pan, Zoom & Inspect Repos)">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=98e6b0d4">
-  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-light.svg?v=fe0f27b9" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/hud-banner-dark.svg?v=1e2ce705">
+  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/hud-banner-light.svg?v=c44e0b59" alt="Narayan Kumar Jha Holographic Telemetry Command HUD" width="100%">
 </picture>
-</a>
-<p align="center"><sub>Click the city to <a href="https://narayan-nkj.github.io/narayan-nkj/"><b>pan, zoom &amp; explore repositories interactively &nearr;</b></a></sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-dark.svg?v=fd440fda">
@@ -75,8 +72,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-dark.svg?v=3e425e3f">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-light.svg?v=a0d52afd" alt="GitHub Arc Reactor powering 52-week Contribution Graph" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-dark.svg?v=57b3569b">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-light.svg?v=d59c318b" alt="GitHub Arc Reactor powering 52-week Contribution Graph" width="100%">
   </picture>
 </div>
 
@@ -142,8 +139,8 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-dark.svg?v=a604c91e">
-  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-light.svg?v=c3d71ff4" alt="Seabed Sonar Pixel Art Strip" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-dark.svg?v=df8539f7">
+  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-light.svg?v=1f9f744a" alt="Seabed Sonar Pixel Art Strip" width="100%">
 </picture>
 
 </div>
