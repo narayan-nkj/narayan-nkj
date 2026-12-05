@@ -4,6 +4,10 @@ import { ROOT, loadTokens, loadConfig } from './lib/tokens.mjs';
 import { writeAssetSvg } from './lib/svg.mjs';
 import { buildHeroSvg } from './lib/hero.mjs';
 import { buildTickerSvg } from './lib/ticker.mjs';
+import { buildHeaderSvgs } from './lib/headers.mjs';
+import { buildBriefingSvg } from './lib/briefing.mjs';
+import { buildPlatesSvg } from './lib/plates.mjs';
+import { buildLoadoutSvg } from './lib/loadout.mjs';
 
 const tokens = loadTokens();
 const config = loadConfig();
@@ -17,16 +21,19 @@ const profileData = fs.existsSync(profileDataPath)
       publicRepos: 0,
     };
 
-const builders = [
-  () => buildHeroSvg(tokens, config, profileData),
-  () => buildTickerSvg(tokens, config, profileData),
+const results = [
+  buildHeroSvg(tokens, config, profileData),
+  buildTickerSvg(tokens, config, profileData),
+  ...buildHeaderSvgs(tokens),
+  buildBriefingSvg(tokens, config),
+  buildPlatesSvg(tokens, config, profileData),
+  buildLoadoutSvg(tokens),
 ];
 
 const builtSvgs = [];
 const allTexts = [];
 
-for (const runBuilder of builders) {
-  const { filename, svg, audit } = runBuilder();
+for (const { filename, svg, audit } of results) {
   const res = writeAssetSvg(filename, svg);
   builtSvgs.push(filename);
   for (const item of audit) {

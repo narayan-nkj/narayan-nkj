@@ -91,6 +91,8 @@ export function renderOutlinedText(
     strokeOpacity = 1,
     letterSpacingEm = 0,
     align = 'left',
+    paddingOverride,
+    precision = 1,
     audit = null,
   } = {},
 ) {
@@ -111,7 +113,7 @@ export function renderOutlinedText(
     const g = glyphs[i];
     const next = i + 1 < glyphs.length ? glyphs[i + 1] : null;
     const p = g.getPath(cursorX, baselineY, fontSize);
-    const d = p.toPathData(2);
+    const d = p.toPathData(precision);
     if (d) dParts.push(d);
     const kern = next ? font.getKerningValue(g, next) * scale : 0;
     cursorX += g.advanceWidth * scale + kern + (i + 1 < glyphs.length ? trackingPx : 0);
@@ -134,6 +136,7 @@ export function renderOutlinedText(
       bg: audit.bg,
       container: audit.container,
       box,
+      ...(paddingOverride !== undefined ? { paddingOverride } : {}),
     });
   }
 
@@ -164,6 +167,7 @@ export function renderMonoText(
     fontWeight = null,
     className = '',
     exactTextLength = true,
+    paddingOverride,
     audit = null,
   } = {},
 ) {
@@ -196,6 +200,7 @@ export function renderMonoText(
       bg: audit.bg,
       container: audit.container,
       box,
+      ...(paddingOverride !== undefined ? { paddingOverride } : {}),
     });
   }
 

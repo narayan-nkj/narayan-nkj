@@ -1,7 +1,15 @@
 {
   "svgs": [
     "hero.svg",
-    "ticker.svg"
+    "ticker.svg",
+    "header-01.svg",
+    "header-02.svg",
+    "header-03.svg",
+    "header-04.svg",
+    "header-05.svg",
+    "briefing.svg",
+    "plates.svg",
+    "loadout.svg"
   ],
   "texts": [
     {
@@ -403,6 +411,1659 @@
         "w": 1044.3599999999997,
         "h": 17.82
       }
+    },
+    {
+      "file": "header-01.svg",
+      "text": "01",
+      "fontKey": "monoBold",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 4,
+        "w": 76,
+        "h": 80
+      },
+      "box": {
+        "x": 82.66,
+        "y": 36.68,
+        "w": 22.68,
+        "h": 13.500000000000002
+      }
+    },
+    {
+      "file": "header-01.svg",
+      "text": "BRIEFING",
+      "fontKey": "displayBlack",
+      "fontSize": 64,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 136,
+        "y": 18.159999999999997,
+        "w": 222.048,
+        "h": 52.480000000000004
+      }
+    },
+    {
+      "file": "header-01.svg",
+      "text": "// BRIEFING",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 984,
+        "y": 41.06,
+        "w": 143.99999999999997,
+        "h": 16.92
+      }
+    },
+    {
+      "file": "header-02.svg",
+      "text": "02",
+      "fontKey": "monoBold",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 4,
+        "w": 76,
+        "h": 80
+      },
+      "box": {
+        "x": 82.66,
+        "y": 36.68,
+        "w": 22.68,
+        "h": 13.500000000000002
+      }
+    },
+    {
+      "file": "header-02.svg",
+      "text": "LOADOUT",
+      "fontKey": "displayBlack",
+      "fontSize": 64,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 136,
+        "y": 18.159999999999997,
+        "w": 220,
+        "h": 52.480000000000004
+      }
+    },
+    {
+      "file": "header-02.svg",
+      "text": "// LOADOUT",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 997.32,
+        "y": 41.06,
+        "w": 130.67999999999998,
+        "h": 16.92
+      }
+    },
+    {
+      "file": "header-03.svg",
+      "text": "03",
+      "fontKey": "monoBold",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 4,
+        "w": 76,
+        "h": 80
+      },
+      "box": {
+        "x": 82.66,
+        "y": 36.68,
+        "w": 22.68,
+        "h": 13.500000000000002
+      }
+    },
+    {
+      "file": "header-03.svg",
+      "text": "MISSIONS",
+      "fontKey": "displayBlack",
+      "fontSize": 64,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 136,
+        "y": 18.159999999999997,
+        "w": 248.096,
+        "h": 52.480000000000004
+      }
+    },
+    {
+      "file": "header-03.svg",
+      "text": "// MISSIONS",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 984,
+        "y": 41.06,
+        "w": 143.99999999999997,
+        "h": 16.92
+      }
+    },
+    {
+      "file": "header-04.svg",
+      "text": "04",
+      "fontKey": "monoBold",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 4,
+        "w": 76,
+        "h": 80
+      },
+      "box": {
+        "x": 82.66,
+        "y": 36.68,
+        "w": 22.68,
+        "h": 13.500000000000002
+      }
+    },
+    {
+      "file": "header-04.svg",
+      "text": "TELEMETRY",
+      "fontKey": "displayBlack",
+      "fontSize": 64,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 136,
+        "y": 18.799999999999997,
+        "w": 278.464,
+        "h": 51.2
+      }
+    },
+    {
+      "file": "header-04.svg",
+      "text": "// TELEMETRY",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 970.6800000000001,
+        "y": 41.06,
+        "w": 157.31999999999996,
+        "h": 16.92
+      }
+    },
+    {
+      "file": "header-05.svg",
+      "text": "05",
+      "fontKey": "monoBold",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 4,
+        "w": 76,
+        "h": 80
+      },
+      "box": {
+        "x": 82.66,
+        "y": 36.68,
+        "w": 22.68,
+        "h": 13.500000000000002
+      }
+    },
+    {
+      "file": "header-05.svg",
+      "text": "COMMS",
+      "fontKey": "displayBlack",
+      "fontSize": 64,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 136,
+        "y": 18.159999999999997,
+        "w": 196.512,
+        "h": 52.480000000000004
+      }
+    },
+    {
+      "file": "header-05.svg",
+      "text": "// COMMS",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0B0F14",
+      "container": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 104
+      },
+      "box": {
+        "x": 1023.96,
+        "y": 41.06,
+        "w": 104.03999999999998,
+        "h": 16.92
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "// DOSSIER_SUMMARY · INDIA (IST)",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#5B6573",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 50.56,
+        "w": 376.6399999999998,
+        "h": 15.36
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "Dual-track student: BS in Data Science at IIT",
+      "fontKey": "displayExtraBold",
+      "fontSize": 32,
+      "kind": "outlined",
+      "fg": "#0F1923",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 108.112,
+        "w": 551.7760000000002,
+        "h": 26.176000000000002
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "Madras and Computer Science at BPPIMT. I build",
+      "fontKey": "displayExtraBold",
+      "fontSize": 32,
+      "kind": "outlined",
+      "fg": "#0F1923",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 150.112,
+        "w": 599.4240000000001,
+        "h": 32.288000000000004
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "deterministic, fail-closed software - verification",
+      "fontKey": "displayExtraBold",
+      "fontSize": 32,
+      "kind": "outlined",
+      "fg": "#0F1923",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 192.07999999999998,
+        "w": 614.384,
+        "h": 30.144000000000002
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "gates, acoustic signal pipelines and digital twins",
+      "fontKey": "displayExtraBold",
+      "fontSize": 32,
+      "kind": "outlined",
+      "fg": "#0F1923",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 234.4,
+        "w": 618.8480000000002,
+        "h": 32
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "- where the maths has to hold up in production.",
+      "fontKey": "displayExtraBold",
+      "fontSize": 32,
+      "kind": "outlined",
+      "fg": "#0F1923",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 276.4,
+        "w": 606.784,
+        "h": 32
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "FOCUS // LINEAR ALGEBRA · VERIFICATION · ACOUSTIC SIGNAL",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#5B6573",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 40,
+        "y": 24,
+        "w": 685,
+        "h": 332
+      },
+      "box": {
+        "x": 72,
+        "y": 318.72,
+        "w": 607.9999999999999,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "briefing.svg",
+      "text": "SONAR · VERIFY · DEPLOY",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#5B6573",
+      "bg": "#ECE8E1",
+      "container": {
+        "x": 760,
+        "y": 24,
+        "w": 440,
+        "h": 332
+      },
+      "box": {
+        "x": 1084,
+        "y": 54.95999999999998,
+        "w": 16,
+        "h": 270.08000000000004
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "1,715",
+      "fontKey": "displayBlack",
+      "fontSize": 78,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 72,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 115.719,
+        "y": 83.6,
+        "w": 146.562,
+        "h": 73.476
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "PAST 12 MO",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 72,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 133.8,
+        "y": 162.16,
+        "w": 110.4,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "COMMITS",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 72,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 150.6,
+        "y": 186.16,
+        "w": 76.8,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "9",
+      "fontKey": "displayBlack",
+      "fontSize": 104,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 346,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 437.052,
+        "y": 61.75999999999999,
+        "w": 51.896,
+        "h": 85.28000000000002
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "NON-FORK",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 346,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 419,
+        "y": 162.16,
+        "w": 88,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "PUBLIC REPOS",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 346,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 396.6,
+        "y": 186.16,
+        "w": 132.8,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "14",
+      "fontKey": "displayBlack",
+      "fontSize": 104,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 620,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 695.14,
+        "y": 62.8,
+        "w": 83.72,
+        "h": 83.2
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "SONAR STAGES",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 620,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 670.6,
+        "y": 162.16,
+        "w": 132.8,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "S.A.G.A.R.",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 620,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 681.8,
+        "y": 186.16,
+        "w": 110.4,
+        "h": 12
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "77K+",
+      "fontKey": "displayBlack",
+      "fontSize": 78,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 930.5625,
+        "y": 83.6,
+        "w": 160.875,
+        "h": 62.4
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "OPS / SEC",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#C8AA6E",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 961.4,
+        "y": 160.72,
+        "w": 99.2,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "plates.svg",
+      "text": "CLAIMCHECK",
+      "fontKey": "monoMedium",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 24,
+        "w": 234,
+        "h": 192
+      },
+      "box": {
+        "x": 955.8,
+        "y": 186.16,
+        "w": 110.4,
+        "h": 12
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "PRIMARY STACK",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 700,
+        "y": 0,
+        "w": 500,
+        "h": 60
+      },
+      "box": {
+        "x": 984,
+        "y": 19.16,
+        "w": 144,
+        "h": 12
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "01 // LANGUAGES",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 40,
+        "w": 320,
+        "h": 112
+      },
+      "box": {
+        "x": 88,
+        "y": 74.72,
+        "w": 161.91999999999996,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "PYTHON",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 354,
+        "y": 116,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 378.4,
+        "y": 125.16,
+        "w": 59.2,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "TYPESCRIPT",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 462,
+        "y": 116,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 468,
+        "y": 125.16,
+        "w": 95.99999999999999,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "JAVASCRIPT",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 570,
+        "y": 116,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 576,
+        "y": 125.16,
+        "w": 95.99999999999999,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "C/C++",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 678,
+        "y": 116,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 707.36,
+        "y": 123.72,
+        "w": 49.28,
+        "h": 15.040000000000001
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "SQL",
+      "fontKey": "displayBlack",
+      "fontSize": 28,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 808,
+        "y": 52,
+        "w": 64,
+        "h": 64
+      },
+      "box": {
+        "x": 819.665,
+        "y": 71.32,
+        "w": 40.67,
+        "h": 26.1872734375
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "loadout.svg",
+      "text": "SQL",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 786,
+        "y": 116,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 825.28,
+        "y": 125.16,
+        "w": 29.439999999999998,
+        "h": 14.719999999999999
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "02 // BACKEND & SYSTEMS",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 152,
+        "w": 320,
+        "h": 112
+      },
+      "box": {
+        "x": 88,
+        "y": 186.72,
+        "w": 248.95999999999992,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "FASTAPI",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 354,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 373.44,
+        "y": 237.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "NODE.JS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 462,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 481.44,
+        "y": 237.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "EXPRESS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 570,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 589.44,
+        "y": 237.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "ASY",
+      "fontKey": "displayBlack",
+      "fontSize": 28,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 700,
+        "y": 164,
+        "w": 64,
+        "h": 64
+      },
+      "box": {
+        "x": 711.042,
+        "y": 183.32,
+        "w": 41.916,
+        "h": 22.96
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "loadout.svg",
+      "text": "ASYNCIO",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 678,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 697.44,
+        "y": 237.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "WS",
+      "fontKey": "displayBlack",
+      "fontSize": 28,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 808,
+        "y": 164,
+        "w": 64,
+        "h": 64
+      },
+      "box": {
+        "x": 821.604,
+        "y": 183.32,
+        "w": 36.792,
+        "h": 22.96
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "loadout.svg",
+      "text": "WEBSOCKETS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 786,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 792,
+        "y": 237.16,
+        "w": 95.99999999999999,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "REDIS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 923.36,
+        "y": 237.16,
+        "w": 49.28,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "SQLITE",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 1002,
+        "y": 228,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 1026.4,
+        "y": 237.16,
+        "w": 59.2,
+        "h": 14.719999999999999
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "03 // FRONTEND & UI",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 264,
+        "w": 320,
+        "h": 112
+      },
+      "box": {
+        "x": 88,
+        "y": 298.72,
+        "w": 205.43999999999994,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "REACT",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 354,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 383.36,
+        "y": 349.16,
+        "w": 49.28,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "VITE",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 462,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 496.32,
+        "y": 349.32,
+        "w": 39.36,
+        "h": 11.68
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "TAILWIND",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 570,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 584.48,
+        "y": 349.32,
+        "w": 79.03999999999999,
+        "h": 11.68
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "MAPLIBRE",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 678,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 692.48,
+        "y": 349.32,
+        "w": 79.03999999999999,
+        "h": 11.68
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "THREE.JS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 786,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 800.48,
+        "y": 349.16,
+        "w": 79.03999999999999,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "2D",
+      "fontKey": "displayBlack",
+      "fontSize": 28,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 916,
+        "y": 276,
+        "w": 64,
+        "h": 64
+      },
+      "box": {
+        "x": 933.65,
+        "y": 295.32,
+        "w": 28.7,
+        "h": 22.68
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "loadout.svg",
+      "text": "CANVAS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 340,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 918.4,
+        "y": 349.16,
+        "w": 59.2,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "04 // AI & SIGNAL",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 376,
+        "w": 320,
+        "h": 112
+      },
+      "box": {
+        "x": 88,
+        "y": 410.72,
+        "w": 183.67999999999995,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "PYTORCH",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 354,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 373.44,
+        "y": 461.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "HF HUB",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 462,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 486.4,
+        "y": 461.32,
+        "w": 59.2,
+        "h": 11.84
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "OPENCV",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 570,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 594.4,
+        "y": 461.16,
+        "w": 59.2,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "NUMPY",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 678,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 707.36,
+        "y": 461.32,
+        "w": 49.28,
+        "h": 11.84
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "SCIPY",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 786,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 815.36,
+        "y": 461.16,
+        "w": 49.28,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "SKLEARN",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 913.44,
+        "y": 461.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "PANDAS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 1002,
+        "y": 452,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 1026.4,
+        "y": 461.16,
+        "w": 59.2,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "05 // DEVOPS",
+      "fontKey": "monoBold",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#0F1923",
+      "container": {
+        "x": 56,
+        "y": 488,
+        "w": 320,
+        "h": 112
+      },
+      "box": {
+        "x": 88,
+        "y": 522.72,
+        "w": 129.27999999999997,
+        "h": 15.040000000000001
+      }
+    },
+    {
+      "file": "loadout.svg",
+      "text": "GIT",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 354,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 393.28,
+        "y": 573.16,
+        "w": 29.439999999999998,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "DOCKER",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 462,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 486.4,
+        "y": 573.16,
+        "w": 59.2,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "ACTIONS",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 570,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 589.44,
+        "y": 573.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "LINUX",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 678,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 707.36,
+        "y": 573.32,
+        "w": 49.28,
+        "h": 11.84
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "MK",
+      "fontKey": "displayBlack",
+      "fontSize": 28,
+      "kind": "outlined",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 808,
+        "y": 500,
+        "w": 64,
+        "h": 64
+      },
+      "box": {
+        "x": 822.059,
+        "y": 519.6,
+        "w": 35.882000000000005,
+        "h": 22.400000000000002
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "loadout.svg",
+      "text": "MAKE",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 786,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 820.32,
+        "y": 573.32,
+        "w": 39.36,
+        "h": 11.68
+      },
+      "paddingOverride": 4
+    },
+    {
+      "file": "loadout.svg",
+      "text": "POSTMAN",
+      "fontKey": "monoRegular",
+      "fontSize": 16,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#0F1923",
+      "container": {
+        "x": 894,
+        "y": 564,
+        "w": 108,
+        "h": 38
+      },
+      "box": {
+        "x": 913.44,
+        "y": 573.16,
+        "w": 69.12,
+        "h": 12
+      },
+      "paddingOverride": 4
     }
   ]
 }
