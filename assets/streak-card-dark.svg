@@ -24,7 +24,7 @@
   <!-- Right: Metrics -->
   <g transform="translate(180, 75)">
     <text class="sans" x="0" y="0" font-size="12" fill="#94a3b8">Total Contributions:</text>
-    <text class="mono" x="0" y="20" font-size="18" font-weight="700" fill="#f1f5f9">1,592</text>
+    <text class="mono" x="0" y="20" font-size="18" font-weight="700" fill="#f1f5f9">1,711</text>
 
     <text class="sans" x="0" y="55" font-size="12" fill="#94a3b8">Longest Streak:</text>
     <text class="mono" x="0" y="75" font-size="18" font-weight="700" fill="#fbbf24">11 DAYS</text>

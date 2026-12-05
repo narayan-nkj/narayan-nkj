@@ -524,63 +524,266 @@ def build_about_illustration_svg(mode="dark") -> str:
   <rect x="165" y="192" width="8" height="4" fill="{monitor_case}"/>
 </svg>"""
 
-# --- 4. LANGUAGES & TOOLS TILES GRID (840x190) ---
+# --- 4. UNIFIED TECH STACK & TOOLS LOGO-ONLY TILES GRID (840x276) ---
 
 def build_tiles_grid_svg(mode="dark") -> str:
+    """Renders 24 pure brand-logo-only rounded tiles (no visible text labels) in 3 rows x 8 cols."""
     is_dark = (mode == "dark")
     bg = "#080b12" if is_dark else "#f8fafc"
     tile_bg = "#101522" if is_dark else "#ffffff"
     tile_border = "#263044" if is_dark else "#cbd5e1"
-    text_color = "#f1f5f9" if is_dark else "#0f172a"
+    mono_fg = "#f1f5f9" if is_dark else "#0f172a"
+    tile_inner = "#0b101b" if is_dark else "#f1f5f9"
 
-    # 16 Core Tools in 2 rows of 8
-    tiles = [
-        ("Python", "#3572A5", "PY"),
-        ("TypeScript", "#3178C6", "TS"),
-        ("JavaScript", "#F7DF1E", "JS"),
-        ("C/C++", "#00599C", "C++"),
-        ("FastAPI", "#009688", "API"),
-        ("Node.js", "#339933", "NODE"),
-        ("React", "#61DAFB", "REACT"),
-        ("PyTorch", "#EE4C2C", "TORCH"),
-        ("Docker", "#2496ED", "DOCK"),
-        ("Vite", "#646CFF", "VITE"),
-        ("Tailwind", "#06B6D4", "CSS"),
-        ("MapLibre", "#396B9E", "MAP"),
-        ("Redis", "#DC382D", "REDIS"),
-        ("SQLite", "#003B57", "SQL"),
-        ("Linux", "#FCC624", "LINUX"),
-        ("Actions", "#2088FF", "CI/CD"),
+    # 24 crisp vector logos (centered in 24x24 viewBox, scaled 1.65x inside 80x74 tile)
+    icons = [
+        ("Python", "#3776AB", '<path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v2h3.9v.6H6.5S4 6.1 4 10c0 3.9 2.2 3.8 2.2 3.8h1.3v-1.9s-.1-2.2 2.1-2.2h3.7s2.1 0 2.1-2V3.9S15.7 2 11.9 2zm-2 1.1a.7.7 0 110 1.4.7.7 0 010-1.4z"/><path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-2H12v-.6h5.5s2.5.3 2.5-3.6c0-3.9-2.2-3.8-2.2-3.8h-1.3v1.9s.1 2.2-2.1 2.2h-3.7s-2.1 0-2.1 2v3.8S8.3 22 12.1 22zm2-1.1a.7.7 0 110-1.4.7.7 0 010 1.4z"/>'),
+        ("TypeScript", "#3178C6", '<rect x="2" y="2" width="20" height="20" rx="3" fill="#3178C6"/><path fill="#fff" d="M13.2 12.6v-1.7H7.5v1.7h2v6.6h1.9v-6.6h1.8zm1.3 6.2c.6.3 1.5.5 2.4.5 1.9 0 3.1-.9 3.1-2.4 0-1.3-.8-2-2.3-2.6-1.1-.4-1.5-.7-1.5-1.2 0-.5.4-.8 1.2-.8.7 0 1.3.2 1.8.4l.4-1.5c-.5-.3-1.2-.4-2.1-.4-1.8 0-2.9.9-2.9 2.3 0 1.3.9 2 2.4 2.5 1 .4 1.4.7 1.4 1.2 0 .5-.4.9-1.3.9-.8 0-1.6-.3-2.2-.6l-.4 1.7z"/>'),
+        ("JavaScript", "#F7DF1E", '<rect x="2" y="2" width="20" height="20" rx="3" fill="#F7DF1E"/><path fill="#111" d="M12.6 17.6c0 1.6-.9 2.4-2.4 2.4-1 0-1.8-.4-2.2-1l1.2-.8c.2.4.5.6 1 .6.5 0 .8-.2.8-1v-5.2h1.6v5zm2.2 1.8c.7.4 1.6.6 2.5.6 1.7 0 2.7-.8 2.7-2.1 0-1.1-.7-1.7-2-2.2-.9-.3-1.3-.6-1.3-1 0-.4.3-.7.9-.7.6 0 1.1.2 1.5.4l.4-1.3c-.5-.2-1.1-.4-1.9-.4-1.6 0-2.6.8-2.6 2 0 1.1.8 1.7 2.1 2.1.8.3 1.2.6 1.2 1s-.4.8-1.1.8c-.7 0-1.4-.2-1.9-.5l-.5 1.3z"/>'),
+        ("C++", "#00599C", '<path fill="#00599C" d="M12 2L3.3 7v10L12 22l8.7-5V7L12 2z"/><path fill="#fff" d="M11.6 14.5a2.8 2.8 0 110-5 2.7 2.7 0 012.3 1.3l-1.5.9a1.1 1.1 0 00-1.9.8 1.1 1.1 0 001.9.8l1.5.9a2.7 2.7 0 01-2.3 1.3zm4.2-2h-.8v.8h-.7v-.8h-.8v-.7h.8V11h.7v.8h.8v.7zm2.8 0h-.8v.8h-.7v-.8h-.8v-.7h.8V11h.7v.8h.8v.7z"/>'),
+        ("SQL", "#4479A1", '<ellipse cx="12" cy="6" rx="7" ry="2.8" fill="#4479A1"/><path fill="#4479A1" d="M5 8.2v3.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V8.2c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8zm0 5.4v3.4c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-3.4c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8z"/>'),
+        ("FastAPI", "#009688", '<circle cx="12" cy="12" r="9.5" fill="#009688"/><path fill="#fff" d="M12.8 5.5L7.5 13h4.2l-.7 5.5 5.5-7.5h-4.2l.5-5.5z"/>'),
+        ("Node.js", "#339933", '<path fill="#339933" d="M12 2L3.5 6.9v9.8L12 22l8.5-5.3V6.9L12 2zm0 2.3l6.5 3.8v7.6L12 19.6l-6.5-3.9V8.1L12 4.3z"/><circle cx="12" cy="12" r="3" fill="#339933"/>'),
+        ("Express", mono_fg, f'<circle cx="12" cy="12" r="9" fill="none" stroke="{mono_fg}" stroke-width="1.6"/><path fill="{mono_fg}" d="M6.5 15V9h4v1.3H8v1h2.2v1.2H8v1.2h2.6V15H6.5zm5.2 0l2.1-3-2-3h1.6l1.2 1.9L15.8 9h1.6l-2 3 2.1 3h-1.6l-1.3-2-1.3 2h-1.6z"/>'),
+        ("Redis", "#DC382D", '<path fill="#DC382D" d="M12 16.5l-8-3.2 8-3.2 8 3.2-8 3.2zm0 3.3l-8-3.2 1.8-.7 6.2 2.5 6.2-2.5 1.8.7-8 3.2zm0-6.6l-8-3.2 8-3.2 8 3.2-8 3.2z"/>'),
+        ("SQLite", "#0F80CC", '<rect x="5" y="4" width="14" height="16" rx="2" fill="#0F80CC"/><path fill="#fff" d="M8 9h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>'),
+        ("MongoDB", "#47A248", '<path fill="#47A248" d="M12 2.5S7 8 7 13.5c0 3.5 2.2 6.2 4.5 7v1.5h1v-1.5c2.3-.8 4.5-3.5 4.5-7C17 8 12 2.5 12 2.5zm0 16.2c-.3-.8-.5-3-.5-6.2 0-3.2.2-5.4.5-6.2.3.8.5 3 .5 6.2 0 3.2-.2 5.4-.5 6.2z"/>'),
+        ("React", "#61DAFB", '<circle cx="12" cy="12" r="2" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#61DAFB" stroke-width="1.3" transform="rotate(120 12 12)"/>'),
+        ("Vite", "#646CFF", '<path fill="#646CFF" d="M21 4.5L12.5 20a.6.6 0 01-1 0L3 4.5a.6.6 0 01.7-.8l8.3 1.5 8.3-1.5a.6.6 0 01.7.8z"/><path fill="#FFD62E" d="M15.8 3.2L10.3 4.3a.4.4 0 00-.3.4l-.4 6.2c0 .3.3.5.5.4l1.6-.4c.3-.1.6.2.5.5l-.5 2.4c-.1.3.2.5.5.4l1-.3c.3-.1.5.2.4.5l-.8 3.6c-.1.4.4.6.6.3l6-11.5c.2-.3-.1-.7-.5-.6l-2.3.4c-.3.1-.6-.2-.5-.5l.8-2.9c.1-.3-.2-.6-.5-.5z"/>'),
+        ("Tailwind CSS", "#06B6D4", '<path fill="#06B6D4" d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.8 1.9 1.4 1 1 2.1 2.1 4.6 2.1 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.8-1.9-1.4-1-1-2.1-2.1-4.6-2.1zm-5 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.8 1.9 1.4 1 1 2.1 2.1 4.6 2.1 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.8-1.9-1.4-1-1-2.1-2.1-4.6-2.1z"/>'),
+        ("MapLibre GL", "#396B9E", '<path fill="#396B9E" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>'),
+        ("Three.js", mono_fg, f'<polygon points="12,3 3.5,19 20.5,19" fill="none" stroke="{mono_fg}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="12,9 7.8,17 16.2,17" fill="none" stroke="{mono_fg}" stroke-width="1.3" stroke-linejoin="round"/>'),
+        ("PyTorch", "#EE4C2C", '<path fill="#EE4C2C" d="M17.6 6.4l-1.4 1.4a6 6 0 11-8.4 0L12 3.6V1.8L6.4 7.4a8 8 0 1011.2-1z"/><circle cx="14.8" cy="5.2" r="1.3" fill="#EE4C2C"/>'),
+        ("Hugging Face", "#FFD21E", '<circle cx="12" cy="12" r="9.5" fill="#FFD21E"/><circle cx="9" cy="10" r="1.2" fill="#111"/><circle cx="15" cy="10" r="1.2" fill="#111"/><path fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" d="M8.5 14a4 4 0 007 0"/>'),
+        ("OpenCV", "#5C3EE8", '<circle cx="12" cy="6.5" r="3.2" fill="none" stroke="#EF4444" stroke-width="2.2"/><circle cx="7.2" cy="15.2" r="3.2" fill="none" stroke="#22C55E" stroke-width="2.2"/><circle cx="16.8" cy="15.2" r="3.2" fill="none" stroke="#3B82F6" stroke-width="2.2"/>'),
+        ("NumPy", "#4DABCF", '<path fill="#4DABCF" d="M12 2.5L4 7v10l8 4.5 8-4.5V7l-8-4.5zM12 5l5.5 3.1L12 11.2 6.5 8.1 12 5zM6 9.8l5 2.8v6.1l-5-2.8V9.8zm7 8.9v-6.1l5-2.8v6.1l-5 2.8z"/>'),
+        ("Git", "#F05032", '<path fill="#F05032" d="M21.2 11.1L12.9 2.8a1.3 1.3 0 00-1.8 0L9.4 4.5l2.2 2.2a1.5 1.5 0 011.9 1.9l2.1 2.1a1.5 1.5 0 11-.9.9l-2-2v5.2a1.5 1.5 0 11-1.2 0V9.5a1.5 1.5 0 01-.8-2L8.5 5.4l-5.7 5.7a1.3 1.3 0 000 1.8l8.3 8.3a1.3 1.3 0 001.8 0l8.3-8.3a1.3 1.3 0 000-1.8z"/>'),
+        ("Docker", "#2496ED", '<path fill="#2496ED" d="M13.5 9h2.2v2.2h-2.2V9zm-3 0h2.2v2.2h-2.2V9zm-3 0h2.2v2.2H7.5V9zm3-3h2.2v2.2h-2.2V6zm3 0h2.2v2.2h-2.2V6zm8.4 5.5c-.5-.4-1.7-.5-2.5-.3-.2-.9-.8-1.6-1.5-2.1l-.5-.3-.4.5c-.5.7-.6 1.8-.1 2.5-.4.2-1 .5-2 .5H3.1l-.1.6c-.2 1.8.4 3.6 1.5 4.9 1.3 1.4 3.2 2.1 5.6 2.1 5.3 0 9.2-2.4 11-6.9.7 0 2.2 0 3-1.4l.1-.2-.3-.9z"/>'),
+        ("GitHub Actions", "#2088FF", '<circle cx="12" cy="12" r="9" fill="none" stroke="#2088FF" stroke-width="1.8"/><polygon points="10,8 17,12 10,16" fill="#2088FF"/>'),
+        ("Linux", "#FCC624", '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="#FCC624" stroke-width="1.7"/><path fill="none" stroke="#FCC624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5l3 2.5-3 2.5M12 14.5h4.5"/>'),
     ]
 
-    tiles_xml = ""
-    tile_w, tile_h = 90, 72
-    start_x, start_y = 20, 20
-    gap_x, gap_y = 12, 12
+    tiles_xml = []
+    tile_w, tile_h = 84, 72
+    start_x, start_y = 26, 18
+    gap_x, gap_y = 16, 14
 
-    for i, (name, brand_col, label) in enumerate(tiles):
+    for i, (name, brand_col, path_svg) in enumerate(icons):
         row = i // 8
         col = i % 8
         x = start_x + col * (tile_w + gap_x)
         y = start_y + row * (tile_h + gap_y)
 
-        tiles_xml += f"""
-    <g transform="translate({x}, {y})">
-      <rect width="{tile_w}" height="{tile_h}" rx="8" fill="{tile_bg}" stroke="{tile_border}" stroke-width="1"/>
-      <rect x="8" y="8" width="12" height="12" rx="3" fill="{brand_col}"/>
-      <text class="mono" x="25" y="18" font-size="10" font-weight="700" fill="{brand_col}">{label}</text>
-      <text class="sans" x="8" y="52" font-size="11" font-weight="600" fill="{text_color}">{name}</text>
-    </g>"""
+        # Center 24x24 icon scaled 1.65x -> ~40x40 inside 84x72 tile
+        ix = int((tile_w - 39.6) / 2)
+        iy = int((tile_h - 39.6) / 2)
+        tiles_xml.append(
+            f'<g transform="translate({x},{y})">'
+            f'<title>{xml_escape(name)}</title>'
+            f'<rect width="{tile_w}" height="{tile_h}" rx="12" fill="{tile_bg}" stroke="{tile_border}" stroke-width="1.1"/>'
+            f'<rect x="3" y="3" width="{tile_w-6}" height="{tile_h-6}" rx="9" fill="{tile_inner}" stroke="{brand_col}" stroke-width="0.6" stroke-opacity="0.35"/>'
+            f'<g transform="translate({ix},{iy}) scale(1.65)">{path_svg}</g>'
+            f'</g>'
+        )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 190" width="100%" height="190">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 278" width="100%" height="278">
+  <rect width="840" height="278" fill="{bg}" rx="10"/>
+  {"".join(tiles_xml)}
+</svg>"""
+
+
+# --- 4B. GITHUB ARC REACTOR POWERING THE CONTRIBUTION GRAPH (920x230) ---
+
+def build_arc_reactor_graph_svg(calendar: dict, mode="dark") -> str:
+    """
+    Renders a GitHub-core Arc Reactor on the left with animated energy conduit wires
+    feeding directly into the live 52-week GitHub Contribution Graph on the right.
+    """
+    is_dark = (mode == "dark")
+    bg = "#080b12" if is_dark else "#f8fafc"
+    panel_bg = "#0d131f" if is_dark else "#ffffff"
+    border = "#263044" if is_dark else "#cbd5e1"
+    text_primary = "#f1f5f9" if is_dark else "#0f172a"
+    text_dim = "#94a3b8" if is_dark else "#475569"
+    cyan = "#67e8f9" if is_dark else "#0284c7"
+    blue = "#60a5fa" if is_dark else "#2563eb"
+    violet = "#a78bfa" if is_dark else "#7c3aed"
+    wire_casing = "#1e293b" if is_dark else "#cbd5e1"
+
+    # Contribution matrix cell intensity palette
+    lvl_colors = (
+        ["#141b29", "#1e3a8a", "#2563eb", "#38bdf8", "#67e8f9"]
+        if is_dark
+        else ["#e2e8f0", "#bfdbfe", "#60a5fa", "#2563eb", "#0284c7"]
+    )
+
+    # Extract 52 weeks x 7 days from GraphQL calendar
+    weeks = calendar.get("weeks", [])[-52:] if calendar else []
+    total_contribs = calendar.get("totalContributions", 1592) if calendar else 1592
+
+    # Arc reactor geometry centered at (115, 112)
+    cx, cy = 115, 112
+    coils_xml = []
+    for k in range(10):
+        ang = math.radians(k * 36)
+        x1, y1 = cx + 52 * math.cos(ang), cy + 52 * math.sin(ang)
+        x2, y2 = cx + 69 * math.cos(ang), cy + 69 * math.sin(ang)
+        coils_xml.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{blue}" stroke-width="5" stroke-linecap="round"/>')
+        coils_xml.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{cyan}" stroke-width="1.5" stroke-linecap="round"/>')
+
+    # Power conduit wires from reactor right edge -> Contribution Matrix left bus (x=308)
+    wire_routes = [
+        (f"M {cx+70},{cy-28} L 235,{cy-28} L 265,68 L 308,68", cyan, "0s"),
+        (f"M {cx+74},{cy-14} L 245,{cy-14} L 270,90 L 308,90", blue, "0.3s"),
+        (f"M {cx+76},{cy} L 308,{cy}", cyan, "0.15s"),
+        (f"M {cx+74},{cy+14} L 245,{cy+14} L 270,134 L 308,134", violet, "0.45s"),
+        (f"M {cx+70},{cy+28} L 235,{cy+28} L 265,156 L 308,156", cyan, "0.6s"),
+    ]
+    wires_xml = []
+    for path_d, wcol, delay in wire_routes:
+        wires_xml.append(f'<path d="{path_d}" fill="none" stroke="{wire_casing}" stroke-width="4.5" stroke-linejoin="round"/>')
+        wires_xml.append(f'<path d="{path_d}" fill="none" stroke="{wcol}" stroke-width="1.4" stroke-linejoin="round" opacity="0.45"/>')
+        wires_xml.append(f'<path class="wire-pulse" style="animation-delay:{delay}" d="{path_d}" fill="none" stroke="{wcol}" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="10 28"/>')
+
+    # Power terminal sockets on contribution matrix frame
+    sockets_xml = "".join(
+        f'<rect x="303" y="{py-4}" width="8" height="8" rx="2" fill="{cyan}" stroke="{panel_bg}" stroke-width="1"/>'
+        for py in (68, 90, 112, 134, 156)
+    )
+
+    # Contribution Grid Cells (52 cols x 7 rows starting at gx0=326, gy0=62)
+    gx0, gy0 = 326, 64
+    cell_sz, cell_gap = 8.5, 2.2
+    step = cell_sz + cell_gap
+
+    cells_xml = []
+    if len(weeks) < 52:
+        # Pad gracefully if partial fixture
+        pad_count = 52 - len(weeks)
+        padded_weeks = [{"contributionDays": [{"contributionCount": 0}] * 7} for _ in range(pad_count)] + list(weeks)
+    else:
+        padded_weeks = weeks
+
+    for w_idx, w in enumerate(padded_weeks):
+        days = w.get("contributionDays", [])
+        for d_idx in range(7):
+            cnt = days[d_idx]["contributionCount"] if d_idx < len(days) else 0
+            if cnt == 0:
+                lvl = 0
+            elif cnt <= 2:
+                lvl = 1
+            elif cnt <= 6:
+                lvl = 2
+            elif cnt <= 14:
+                lvl = 3
+            else:
+                lvl = 4
+            cx_cell = gx0 + w_idx * step
+            cy_cell = gy0 + d_idx * step
+            cells_xml.append(f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" fill="{lvl_colors[lvl]}"/>')
+
+    # Derive month labels dynamically from the actual 52-week calendar dates
+    months_xml = ""
+    last_month = None
+    for w_idx, w in enumerate(padded_weeks):
+        days = w.get("contributionDays", [])
+        d_str = days[0].get("date") if days else None
+        if d_str:
+            try:
+                m_lbl = datetime.strptime(d_str, "%Y-%m-%d").strftime("%b")
+                if m_lbl != last_month and w_idx <= 49:
+                    mx = gx0 + w_idx * step
+                    months_xml += f'<text class="mono" x="{mx:.1f}" y="56" font-size="9" fill="{text_dim}">{m_lbl}</text>'
+                    last_month = m_lbl
+            except Exception:
+                pass
+    if not months_xml:
+        months = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]
+        months_xml = "".join(
+            f'<text class="mono" x="{gx0 + idx * (51 * step / 11.0):.1f}" y="56" font-size="9" fill="{text_dim}">{m}</text>'
+            for idx, m in enumerate(months)
+        )
+
+    # Intensity Legend
+    legend_xml = "".join(
+        f'<rect x="{815 + i * 12}" y="156" width="9" height="9" rx="2" fill="{lvl_colors[i]}"/>'
+        for i in range(5)
+    )
+
+    # GitHub Octocat Silhouette Path (centered in 24x24, placed inside reactor core)
+    octocat_path = "M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 218" width="100%" height="218">
   <defs>
     <style>
+      @media (prefers-reduced-motion: reduce) {{
+        .reactor-ring, .wire-pulse, .core-glow {{ animation: none !important; }}
+      }}
+      .reactor-ring {{
+        transform-origin: {cx}px {cy}px;
+        animation: spinReactor 24s linear infinite;
+      }}
+      .wire-pulse {{
+        animation: wireFlow 1.6s linear infinite;
+      }}
+      .core-glow {{
+        animation: corePulse 2.4s ease-in-out infinite alternate;
+      }}
+      @keyframes spinReactor {{
+        from {{ transform: rotate(0deg); }}
+        to {{ transform: rotate(360deg); }}
+      }}
+      @keyframes wireFlow {{
+        from {{ stroke-dashoffset: 38; }}
+        to {{ stroke-dashoffset: 0; }}
+      }}
+      @keyframes corePulse {{
+        from {{ opacity: 0.72; }}
+        to {{ opacity: 1.0; }}
+      }}
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-      .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
     </style>
   </defs>
-  <rect width="840" height="190" fill="{bg}" rx="8"/>
-  {tiles_xml}
+
+  <rect width="920" height="218" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+
+  <!-- Energy Conduit Wires from GitHub Arc Reactor to Contribution Matrix -->
+  <g>{"".join(wires_xml)}</g>
+
+  <!-- Arc Reactor Chassis -->
+  <circle cx="{cx}" cy="{cy}" r="78" fill="{panel_bg}" stroke="{border}" stroke-width="2"/>
+  <circle cx="{cx}" cy="{cy}" r="73" fill="none" stroke="{blue}" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
+  <g class="reactor-ring">
+    {"".join(coils_xml)}
+  </g>
+  <circle class="core-glow" cx="{cx}" cy="{cy}" r="47" fill="none" stroke="{cyan}" stroke-width="3.5"/>
+  <circle cx="{cx}" cy="{cy}" r="41" fill="{bg}" stroke="{blue}" stroke-width="1.2"/>
+
+  <!-- GitHub Core Emblem Inside Arc Reactor -->
+  <g class="core-glow" transform="translate({cx-22},{cy-22}) scale(1.83)">
+    <path fill="{cyan}" d="{octocat_path}"/>
+  </g>
+
+  <text class="mono" x="{cx}" y="204" font-size="8.5" font-weight="700" fill="{cyan}" text-anchor="middle" letter-spacing="1">GITHUB CORE // ARC REACTOR</text>
+
+  <!-- Contribution Graph Panel (Powered by Arc Reactor) -->
+  <rect x="308" y="18" width="594" height="162" rx="8" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
+  <line x1="308" y1="24" x2="308" y2="174" stroke="{cyan}" stroke-width="2.5" opacity="0.8"/>
+  {sockets_xml}
+
+  <!-- Panel Header -->
+  <text class="mono" x="326" y="38" font-size="10.5" font-weight="700" fill="{cyan}" letter-spacing="0.8">CONTRIBUTION MATRIX // POWERED BY GITHUB</text>
+  <text class="mono" x="884" y="38" font-size="10" font-weight="600" fill="{text_dim}" text-anchor="end">{total_contribs:,} CONTRIBUTIONS (52 WEEKS)</text>
+
+  <!-- Months & Contribution Squares -->
+  {months_xml}
+  <g>{"".join(cells_xml)}</g>
+
+  <!-- Legend -->
+  <text class="mono" x="808" y="164" font-size="8.5" fill="{text_dim}" text-anchor="end">Less</text>
+  {legend_xml}
+  <text class="mono" x="880" y="164" font-size="8.5" fill="{text_dim}">More</text>
+  <text class="mono" x="605" y="204" font-size="8.5" fill="{text_dim}" text-anchor="middle">ENERGY BUS ACTIVE // SCHEDULED GRAPHQL TELEMETRY SYNC</text>
 </svg>"""
 
 # --- 5. GITHUB STATS CARD (410x240) ---
@@ -982,52 +1185,53 @@ def load_data(config: dict, offline: bool = False, token: str = None):
             gql = {}
         return events, gql
 
-    # Live GraphQL query
-    query = """
-    query {
-      viewer {
-        repositories(first: 50, ownerAffiliations: OWNER, isFork: false) {
-          nodes {
+    # Live GraphQL query: try user(login: ...) for public telemetry (works with GITHUB_TOKEN & PAT)
+    username = config.get("username", "narayan-nkj")
+    query = f"""
+    query {{
+      user(login: "{username}") {{
+        repositories(first: 50, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {{
+          nodes {{
             name
             stargazerCount
             isPrivate
-            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-              edges {
+            languages(first: 10, orderBy: {{field: SIZE, direction: DESC}}) {{
+              edges {{
                 size
-                node {
+                node {{
                   name
                   color
-                }
-              }
-            }
-            defaultBranchRef {
-              target {
-                ... on Commit {
-                  history {
+                }}
+              }}
+            }}
+            defaultBranchRef {{
+              target {{
+                ... on Commit {{
+                  history {{
                     totalCount
-                  }
-                }
-              }
-            }
-          }
-        }
-        pullRequests { totalCount }
-        issues { totalCount }
-        repositoriesContributedTo { totalCount }
-        contributionsCollection {
+                  }}
+                }}
+              }}
+            }}
+          }}
+        }}
+        pullRequests {{ totalCount }}
+        issues {{ totalCount }}
+        repositoriesContributedTo {{ totalCount }}
+        contributionsCollection {{
           totalCommitContributions
-          contributionCalendar {
+          contributionCalendar {{
             totalContributions
-            weeks {
-              contributionDays {
+            weeks {{
+              contributionDays {{
                 contributionCount
                 date
-              }
-            }
-          }
-        }
-      }
-    }
+              }}
+            }}
+          }}
+        }}
+      }}
+    }}
     """
     headers = {
         "User-Agent": "narayan-nkj-profile-builder",
@@ -1037,14 +1241,14 @@ def load_data(config: dict, offline: bool = False, token: str = None):
         headers["Authorization"] = f"Bearer {token}"
 
     req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": query}).encode(), headers=headers)
-    gql_viewer = {}
+    gql_user = {}
     try:
         with urllib.request.urlopen(req, timeout=12) as resp:
-            gql_viewer = json.loads(resp.read().decode()).get("data", {}).get("viewer", {})
+            gql_user = json.loads(resp.read().decode()).get("data", {}).get("user", {}) or {}
     except Exception as e:
         print(f"[WARN] Live GraphQL query failed: {e}")
 
-    return [], gql_viewer
+    return [], gql_user
 
 # --- MAIN ENGINE ---
 
@@ -1140,6 +1344,8 @@ def main():
         "pixel-about-light.svg": build_about_illustration_svg("light"),
         "pixel-tiles-dark.svg": build_tiles_grid_svg("dark"),
         "pixel-tiles-light.svg": build_tiles_grid_svg("light"),
+        "arc-reactor-graph-dark.svg": build_arc_reactor_graph_svg(calendar, "dark"),
+        "arc-reactor-graph-light.svg": build_arc_reactor_graph_svg(calendar, "light"),
         "stats-card-dark.svg": build_stats_card_svg(stats, "dark"),
         "stats-card-light.svg": build_stats_card_svg(stats, "light"),
         "streak-card-dark.svg": build_streak_card_svg(streak_data, "dark"),

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=2dcbb778">
-  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=7aa8824b" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=6c165559">
+  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=c36d306a" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
 </picture>
 
 <picture>
@@ -57,12 +57,12 @@
 
 ---
 
-## 🛠️ Languages & Tools
+## 🛠️ Tech Stack & Tools
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-dark.svg?v=d61827bc">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-light.svg?v=999fe332" alt="Languages and Developer Tools Tile Grid" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-dark.svg?v=a3529540">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-light.svg?v=d408776c" alt="Languages, Frameworks, ML and Developer Tools Logo Grid" width="100%">
   </picture>
 </div>
 
@@ -70,18 +70,27 @@
 
 ## 📊 GitHub Stats
 
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-dark.svg?v=b489446f">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/arc-reactor-graph-light.svg?v=2eb00667" alt="GitHub Arc Reactor powering 52-week Contribution Graph" width="100%">
+  </picture>
+</div>
+
+<br>
+
 <table border="0" width="100%">
   <tr>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=4d3838d2">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=0777b948" alt="GitHub Metrics with Activity Grade Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=07e2697a">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=9aed0a8d" alt="GitHub Metrics with Activity Grade Ring" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=d62cfbcb">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=f9d94a8c" alt="Contribution Streak with Flame Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=62852439">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=93c2aea1" alt="Contribution Streak with Flame Ring" width="100%">
       </picture>
     </td>
   </tr>
@@ -89,22 +98,10 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg?v=e0e40076">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg?v=50776c6c" alt="Most Used Languages Bar Chart" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg?v=93dd129d">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg?v=71bf9759" alt="Most Used Languages Bar Chart" width="100%">
   </picture>
 </div>
-
----
-
-## 💻 Tech Stack
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"> <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++"> <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL"><br>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js"> <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express"> <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"> <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"> <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"><br>
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind"> <img src="https://img.shields.io/badge/MapLibre-396B9E?style=for-the-badge&logo=maplibre&logoColor=white" alt="MapLibre GL"> <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js"><br>
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HuggingFace"> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"> <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"> <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas"><br>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
-</p>
 
 ---
 
@@ -113,8 +110,8 @@
     <td width="50%" align="center" valign="top">
       <h3>🏆 Top Contributed Repo</h3>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg?v=9ade07de">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg?v=55910b7e" alt="Top Contributed Repositories" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg?v=5eb8e436">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg?v=1cf327c9" alt="Top Contributed Repositories" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
