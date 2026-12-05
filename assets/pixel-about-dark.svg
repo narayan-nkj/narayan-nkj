@@ -2,55 +2,40 @@
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .screen-pulse, .wave-anim { animation: none !important; }
+        .hud-cw, .hud-ccw, .hud-pulse { animation: none !important; }
       }
-      .screen-pulse {
-        animation: glowPulse 2.5s ease-in-out infinite alternate;
-      }
-      .wave-anim {
-        animation: shiftWave 1.5s steps(4, start) infinite;
-      }
-      @keyframes glowPulse {
-        from { opacity: 0.8; }
-        to { opacity: 1.0; }
-      }
-      @keyframes shiftWave {
-        50% { transform: translateY(-2px); }
-      }
+      .hud-cw { transform-origin: 140px 132px; animation: spinCW 28s linear infinite; }
+      .hud-ccw { transform-origin: 140px 132px; animation: spinCCW 18s linear infinite; }
+      .hud-pulse { animation: holoPulse 2.4s ease-in-out infinite alternate; }
+      @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes holoPulse { from { opacity: 0.65; } to { opacity: 1.0; } }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     </style>
   </defs>
 
-  <rect width="280" height="280" fill="#080b12" rx="8"/>
+  <rect width="280" height="280" fill="#080b12" rx="10" stroke="#263044" stroke-width="1"/>
+  <path d="M8,22V8H22 M258,8H272V22 M8,258V272H22 M258,272H272V258" fill="none" stroke="#67e8f9" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#fbbf24"/><rect x="270" y="7" width="3" height="3" fill="#fbbf24"/><rect x="7" y="270" width="3" height="3" fill="#fbbf24"/><rect x="270" y="270" width="3" height="3" fill="#fbbf24"/>
 
-  <!-- Ambient Wall Glow -->
-  <circle cx="140" cy="120" r="90" fill="#67e8f9" opacity="0.08"/>
+  <text class="mono" x="20" y="26" font-size="9.5" font-weight="700" fill="#67e8f9" letter-spacing="1">DIAGNOSTIC CORE</text>
+  <text class="mono" x="260" y="26" font-size="9" fill="#fbbf24" text-anchor="end">LOCKED</text>
 
-  <!-- Desk Surface -->
-  <rect x="20" y="190" width="240" height="12" fill="#1e293b"/>
-  <rect x="35" y="202" width="10" height="60" fill="#1e293b"/>
-  <rect x="235" y="202" width="10" height="60" fill="#1e293b"/>
+  <!-- Holographic Azimuth Rings -->
+  <circle cx="140" cy="132" r="88" fill="#0d131f" stroke="#263044" stroke-width="1"/>
+  <circle class="hud-cw" cx="140" cy="132" r="80" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4 8"/>
+  <circle class="hud-ccw" cx="140" cy="132" r="66" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-dasharray="28 14 8 14"/>
+  <circle class="hud-cw" cx="140" cy="132" r="50" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="16 20"/>
+  <circle cx="140" cy="132" r="36" fill="#080b12" stroke="#67e8f9" stroke-width="1" opacity="0.9"/>
 
-  <!-- Monitor Stand & Frame -->
-  <rect x="130" y="165" width="20" height="25" fill="#0f172a"/>
-  <rect x="115" y="185" width="50" height="5" fill="#0f172a"/>
-  <rect x="65" y="65" width="150" height="100" fill="#0f172a" rx="3"/>
-  <rect class="screen-pulse" x="72" y="72" width="136" height="86" fill="#0284c7"/>
+  <!-- Crosshairs -->
+  <line x1="42" y1="132" x2="238" y2="132" stroke="#263044" stroke-width="0.8" stroke-dasharray="3 5"/>
+  <line x1="140" y1="34" x2="140" y2="230" stroke="#263044" stroke-width="0.8" stroke-dasharray="3 5"/>
 
-  <!-- Sonar Waveform on Screen -->
-  <g class="wave-anim">
-    <path d="M 80 115 Q 95 90, 110 115 T 140 115 T 170 115 T 195 115" fill="none" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="140" cy="115" r="3" fill="#ffffff"/>
-  </g>
+  <!-- Acoustic Sonar Waveform Inside Core -->
+  <path class="hud-pulse" d="M 88,132 Q 102,108 114,132 T 140,132 T 166,132 T 192,132" fill="none" stroke="#67e8f9" stroke-width="2.2"/>
+  <circle class="hud-pulse" cx="140" cy="132" r="4" fill="#fbbf24"/>
 
-  <!-- Developer Silhouette / Pixel Avatar at Desk -->
-  <rect x="125" y="145" width="30" height="45" fill="#a78bfa"/>
-  <rect x="130" y="125" width="20" height="20" fill="#fbbf24"/>
-  <!-- Headphones -->
-  <rect x="126" y="127" width="5" height="12" fill="#0f172a"/>
-  <rect x="149" y="127" width="5" height="12" fill="#0f172a"/>
-  <rect x="130" y="123" width="20" height="4" fill="#0f172a"/>
-
-  <!-- Keyboard & Mouse -->
-  <rect x="100" y="192" width="55" height="4" fill="#0f172a"/>
-  <rect x="165" y="192" width="8" height="4" fill="#0f172a"/>
+  <!-- Bottom HUD Readout -->
+  <rect x="24" y="236" width="232" height="24" rx="4" fill="#0d131f" stroke="#263044" stroke-width="1"/>
+  <text class="mono" x="140" y="252" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">SIGNAL // LINEAR ALG // VERIFY</text>
 </svg>

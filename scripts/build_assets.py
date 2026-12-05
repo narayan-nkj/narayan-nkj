@@ -115,6 +115,20 @@ def replace_marker(content: str, marker_name: str, replacement: str) -> str:
 def compute_content_hash(content: str) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()[:8]
 
+def hud_corners_xml(w: int, h: int, c_primary: str, c_accent: str = "#fbbf24") -> str:
+    """Renders sleek holographic HUD corner targeting reticles."""
+    m = 8
+    L = 14
+    return (
+        f'<path d="M{m},{m+L}V{m}H{m+L} M{w-m-L},{m}H{w-m}V{m+L} '
+        f'M{m},{h-m-L}V{h-m}H{m+L} M{w-m-L},{h-m}H{w-m}V{h-m-L}" '
+        f'fill="none" stroke="{c_primary}" stroke-width="1.4" opacity="0.85"/>'
+        f'<rect x="{m-1}" y="{m-1}" width="3" height="3" fill="{c_accent}"/>'
+        f'<rect x="{w-m-2}" y="{m-1}" width="3" height="3" fill="{c_accent}"/>'
+        f'<rect x="{m-1}" y="{h-m-2}" width="3" height="3" fill="{c_accent}"/>'
+        f'<rect x="{w-m-2}" y="{h-m-2}" width="3" height="3" fill="{c_accent}"/>'
+    )
+
 # --- 5x7 PIXEL BITMAP FONT ---
 # Representation of uppercase letters and space (column bytes)
 FONT_5X7 = {
@@ -391,38 +405,40 @@ def build_city_banner_svg(repo_metrics: dict = None, mode: str = "dark") -> str:
     <g>{"".join(viaduct_xml)}</g>
     <g>{"".join(city_layer)}</g>
     <g>{"".join(labels_layer)}</g>
+    {hud_corners_xml(1280, 500, train_col)}
     <g transform="translate(18, 16)">
-      <rect width="275" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
+      <rect width="292" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
       <circle cx="18" cy="16" r="4" fill="#10b981"/>
       <text class="mono" x="30" y="20" font-size="11" font-weight="700" fill="{hud_text}">narayan-nkj</text>
       <line x1="120" y1="8" x2="120" y2="24" stroke="{hud_border}" stroke-width="1"/>
       <text class="mono" x="132" y="20" font-size="10.5" font-weight="600" fill="{hud_dim}">Repos (8)</text>
       <line x1="200" y1="8" x2="200" y2="24" stroke="{hud_border}" stroke-width="1"/>
-      <text class="mono" x="210" y="20" font-size="10.5" font-weight="600" fill="{train_col}">2.5D City</text>
+      <text class="mono" x="210" y="20" font-size="10.5" font-weight="700" fill="{train_col}">HUD // 2.5D</text>
     </g>
-    <g transform="translate(1224, 16)">
-      <rect width="38" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
-      <text class="mono" x="19" y="20" font-size="11" font-weight="800" fill="{train_col}" text-anchor="middle">NKJ</text>
+    <g transform="translate(1214, 16)">
+      <rect width="48" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
+      <text class="mono" x="24" y="20" font-size="11" font-weight="800" fill="#fbbf24" text-anchor="middle">NKJ</text>
     </g>
   </g>
 </svg>"""
 
-# --- 2. TYPING PIXEL-FONT HEADLINE (840x80) ---
+# --- 2. HOLOGRAPHIC PIXEL-FONT HEADLINE (840x80) ---
 
 def build_headline_pixel_svg(mode="dark") -> str:
     is_dark = (mode == "dark")
     accent_cyan = "#67e8f9" if is_dark else "#0284c7"
     accent_blue = "#60a5fa" if is_dark else "#2563eb"
+    accent_gold = "#fbbf24" if is_dark else "#d97706"
+    dim_col = "#475569" if is_dark else "#64748b"
 
-    # Centered upright pixel letters for "NARAYAN HERE"
-    # 12 chars * 6 cols * 5px = 360px -> start_x = (840 - 360) / 2 = 240
     text_rects = render_pixel_text("NARAYAN HERE", 240, 22, pixel_size=5, color="url(#headGrad)")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 80" width="100%" height="80">
   <defs>
     <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{accent_cyan}"/>
-      <stop offset="100%" stop-color="{accent_blue}"/>
+      <stop offset="70%" stop-color="{accent_blue}"/>
+      <stop offset="100%" stop-color="{accent_gold}"/>
     </linearGradient>
     <style>
       @media (prefers-reduced-motion: reduce) {{
@@ -443,85 +459,76 @@ def build_headline_pixel_svg(mode="dark") -> str:
       @keyframes blink {{
         to {{ visibility: hidden; }}
       }}
+      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     </style>
     <clipPath id="typeClip">
       <rect class="typing-clip" x="235" y="0" width="380" height="80"/>
     </clipPath>
   </defs>
 
+  <!-- Holographic Targeting Brackets -->
+  <path d="M 218,16 H 204 V 64 H 218 M 622,16 H 636 V 64 H 622" fill="none" stroke="{accent_cyan}" stroke-width="1.6" opacity="0.7"/>
+  <text class="mono" x="196" y="43" font-size="9" fill="{accent_gold}" text-anchor="end">SYS.01</text>
+  <text class="mono" x="644" y="43" font-size="9" fill="{dim_col}" text-anchor="start">ONLINE</text>
+
   <g clip-path="url(#typeClip)">
     {text_rects}
   </g>
-  <rect class="cursor" x="606" y="22" width="6" height="35" fill="{accent_cyan}"/>
+  <rect class="cursor" x="606" y="22" width="6" height="35" fill="{accent_gold}"/>
 </svg>"""
 
-# --- 3. ABOUT PIXEL ILLUSTRATION (280x280) ---
+# --- 3. ABOUT HOLOGRAPHIC DIAGNOSTIC CONSOLE (280x280) ---
 
 def build_about_illustration_svg(mode="dark") -> str:
     is_dark = (mode == "dark")
     bg = "#080b12" if is_dark else "#f8fafc"
-    desk_color = "#1e293b" if is_dark else "#cbd5e1"
-    monitor_case = "#0f172a" if is_dark else "#475569"
-    screen_color = "#0284c7" if is_dark else "#38bdf8"
-    accent_cyan = "#67e8f9" if is_dark else "#0284c7"
-    accent_violet = "#a78bfa" if is_dark else "#7c3aed"
-    avatar_color = "#fbbf24"
+    panel = "#0d131f" if is_dark else "#ffffff"
+    border = "#263044" if is_dark else "#cbd5e1"
+    cyan = "#67e8f9" if is_dark else "#0284c7"
+    blue = "#60a5fa" if is_dark else "#2563eb"
+    gold = "#fbbf24" if is_dark else "#d97706"
+    dim = "#64748b"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="100%" height="100%">
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {{
-        .screen-pulse, .wave-anim {{ animation: none !important; }}
+        .hud-cw, .hud-ccw, .hud-pulse {{ animation: none !important; }}
       }}
-      .screen-pulse {{
-        animation: glowPulse 2.5s ease-in-out infinite alternate;
-      }}
-      .wave-anim {{
-        animation: shiftWave 1.5s steps(4, start) infinite;
-      }}
-      @keyframes glowPulse {{
-        from {{ opacity: 0.8; }}
-        to {{ opacity: 1.0; }}
-      }}
-      @keyframes shiftWave {{
-        50% {{ transform: translateY(-2px); }}
-      }}
+      .hud-cw {{ transform-origin: 140px 132px; animation: spinCW 28s linear infinite; }}
+      .hud-ccw {{ transform-origin: 140px 132px; animation: spinCCW 18s linear infinite; }}
+      .hud-pulse {{ animation: holoPulse 2.4s ease-in-out infinite alternate; }}
+      @keyframes spinCW {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+      @keyframes spinCCW {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
+      @keyframes holoPulse {{ from {{ opacity: 0.65; }} to {{ opacity: 1.0; }} }}
+      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     </style>
   </defs>
 
-  <rect width="280" height="280" fill="{bg}" rx="8"/>
+  <rect width="280" height="280" fill="{bg}" rx="10" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(280, 280, cyan, gold)}
 
-  <!-- Ambient Wall Glow -->
-  <circle cx="140" cy="120" r="90" fill="{accent_cyan}" opacity="0.08"/>
+  <text class="mono" x="20" y="26" font-size="9.5" font-weight="700" fill="{cyan}" letter-spacing="1">DIAGNOSTIC CORE</text>
+  <text class="mono" x="260" y="26" font-size="9" fill="{gold}" text-anchor="end">LOCKED</text>
 
-  <!-- Desk Surface -->
-  <rect x="20" y="190" width="240" height="12" fill="{desk_color}"/>
-  <rect x="35" y="202" width="10" height="60" fill="{desk_color}"/>
-  <rect x="235" y="202" width="10" height="60" fill="{desk_color}"/>
+  <!-- Holographic Azimuth Rings -->
+  <circle cx="140" cy="132" r="88" fill="{panel}" stroke="{border}" stroke-width="1"/>
+  <circle class="hud-cw" cx="140" cy="132" r="80" fill="none" stroke="{blue}" stroke-width="1.2" stroke-dasharray="4 8"/>
+  <circle class="hud-ccw" cx="140" cy="132" r="66" fill="none" stroke="{cyan}" stroke-width="2.2" stroke-dasharray="28 14 8 14"/>
+  <circle class="hud-cw" cx="140" cy="132" r="50" fill="none" stroke="{gold}" stroke-width="1.4" stroke-dasharray="16 20"/>
+  <circle cx="140" cy="132" r="36" fill="{bg}" stroke="{cyan}" stroke-width="1" opacity="0.9"/>
 
-  <!-- Monitor Stand & Frame -->
-  <rect x="130" y="165" width="20" height="25" fill="{monitor_case}"/>
-  <rect x="115" y="185" width="50" height="5" fill="{monitor_case}"/>
-  <rect x="65" y="65" width="150" height="100" fill="{monitor_case}" rx="3"/>
-  <rect class="screen-pulse" x="72" y="72" width="136" height="86" fill="{screen_color}"/>
+  <!-- Crosshairs -->
+  <line x1="42" y1="132" x2="238" y2="132" stroke="{border}" stroke-width="0.8" stroke-dasharray="3 5"/>
+  <line x1="140" y1="34" x2="140" y2="230" stroke="{border}" stroke-width="0.8" stroke-dasharray="3 5"/>
 
-  <!-- Sonar Waveform on Screen -->
-  <g class="wave-anim">
-    <path d="M 80 115 Q 95 90, 110 115 T 140 115 T 170 115 T 195 115" fill="none" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="140" cy="115" r="3" fill="#ffffff"/>
-  </g>
+  <!-- Acoustic Sonar Waveform Inside Core -->
+  <path class="hud-pulse" d="M 88,132 Q 102,108 114,132 T 140,132 T 166,132 T 192,132" fill="none" stroke="{cyan}" stroke-width="2.2"/>
+  <circle class="hud-pulse" cx="140" cy="132" r="4" fill="{gold}"/>
 
-  <!-- Developer Silhouette / Pixel Avatar at Desk -->
-  <rect x="125" y="145" width="30" height="45" fill="{accent_violet}"/>
-  <rect x="130" y="125" width="20" height="20" fill="{avatar_color}"/>
-  <!-- Headphones -->
-  <rect x="126" y="127" width="5" height="12" fill="{monitor_case}"/>
-  <rect x="149" y="127" width="5" height="12" fill="{monitor_case}"/>
-  <rect x="130" y="123" width="20" height="4" fill="{monitor_case}"/>
-
-  <!-- Keyboard & Mouse -->
-  <rect x="100" y="192" width="55" height="4" fill="{monitor_case}"/>
-  <rect x="165" y="192" width="8" height="4" fill="{monitor_case}"/>
+  <!-- Bottom HUD Readout -->
+  <rect x="24" y="236" width="232" height="24" rx="4" fill="{panel}" stroke="{border}" stroke-width="1"/>
+  <text class="mono" x="140" y="252" font-size="9" font-weight="700" fill="{dim}" text-anchor="middle">SIGNAL // LINEAR ALG // VERIFY</text>
 </svg>"""
 
 # --- 4. UNIFIED TECH STACK & TOOLS LOGO-ONLY TILES GRID (840x276) ---
@@ -565,7 +572,7 @@ def build_tiles_grid_svg(mode="dark") -> str:
 
     tiles_xml = []
     tile_w, tile_h = 84, 72
-    start_x, start_y = 26, 18
+    start_x, start_y = 26, 38
     gap_x, gap_y = 16, 14
 
     for i, (name, brand_col, path_svg) in enumerate(icons):
@@ -574,7 +581,6 @@ def build_tiles_grid_svg(mode="dark") -> str:
         x = start_x + col * (tile_w + gap_x)
         y = start_y + row * (tile_h + gap_y)
 
-        # Center 24x24 icon scaled 1.65x -> ~40x40 inside 84x72 tile
         ix = int((tile_w - 39.6) / 2)
         iy = int((tile_h - 39.6) / 2)
         tiles_xml.append(
@@ -586,43 +592,57 @@ def build_tiles_grid_svg(mode="dark") -> str:
             f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 278" width="100%" height="278">
-  <rect width="840" height="278" fill="{bg}" rx="10"/>
+    hud_c = "#67e8f9" if is_dark else "#0284c7"
+    hud_g = "#fbbf24" if is_dark else "#d97706"
+    hud_d = "#94a3b8" if is_dark else "#475569"
+
+    # Subtle circuit trace bus lines connecting rows behind tiles
+    trace_y = [start_y + r * (tile_h + gap_y) + tile_h // 2 for r in range(3)]
+    traces_xml = "".join(
+        f'<line x1="16" y1="{ty}" x2="824" y2="{ty}" stroke="{hud_c}" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.22"/>'
+        for ty in trace_y
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 302" width="100%" height="302">
+  <defs>
+    <style>.mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}</style>
+  </defs>
+  <rect width="840" height="302" fill="{bg}" rx="10" stroke="{tile_border}" stroke-width="1"/>
+  {hud_corners_xml(840, 302, hud_c, hud_g)}
+  <text class="mono" x="26" y="24" font-size="10" font-weight="700" fill="{hud_c}" letter-spacing="1">MODULE INVENTORY // VERIFIED STACK</text>
+  <text class="mono" x="814" y="24" font-size="9.5" fill="{hud_d}" text-anchor="end">24 MODULES ONLINE</text>
+  {traces_xml}
   {"".join(tiles_xml)}
 </svg>"""
 
 
-# --- 4B. GITHUB ARC REACTOR POWERING THE CONTRIBUTION GRAPH (920x230) ---
+# --- 4B. GITHUB ARC REACTOR POWERING THE CONTRIBUTION GRAPH (920x228) ---
 
 def build_arc_reactor_graph_svg(calendar: dict, mode="dark") -> str:
     """
     Renders a GitHub-core Arc Reactor on the left with animated energy conduit wires
-    feeding directly into the live 52-week GitHub Contribution Graph on the right.
+    feeding pulses directly across the 7 empty grid rows and storing energy in active commit capacitors.
     """
     is_dark = (mode == "dark")
     bg = "#080b12" if is_dark else "#f8fafc"
     panel_bg = "#0d131f" if is_dark else "#ffffff"
     border = "#263044" if is_dark else "#cbd5e1"
-    text_primary = "#f1f5f9" if is_dark else "#0f172a"
     text_dim = "#94a3b8" if is_dark else "#475569"
     cyan = "#67e8f9" if is_dark else "#0284c7"
     blue = "#60a5fa" if is_dark else "#2563eb"
-    violet = "#a78bfa" if is_dark else "#7c3aed"
+    gold = "#fbbf24" if is_dark else "#d97706"
     wire_casing = "#1e293b" if is_dark else "#cbd5e1"
 
-    # Contribution matrix cell intensity palette
     lvl_colors = (
         ["#141b29", "#1e3a8a", "#2563eb", "#38bdf8", "#67e8f9"]
         if is_dark
         else ["#e2e8f0", "#bfdbfe", "#60a5fa", "#2563eb", "#0284c7"]
     )
 
-    # Extract 52 weeks x 7 days from GraphQL calendar
     weeks = calendar.get("weeks", [])[-52:] if calendar else []
     total_contribs = calendar.get("totalContributions", 1592) if calendar else 1592
 
-    # Arc reactor geometry centered at (115, 112)
-    cx, cy = 115, 112
+    cx, cy = 115, 114
     coils_xml = []
     for k in range(10):
         ang = math.radians(k * 36)
@@ -631,58 +651,81 @@ def build_arc_reactor_graph_svg(calendar: dict, mode="dark") -> str:
         coils_xml.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{blue}" stroke-width="5" stroke-linecap="round"/>')
         coils_xml.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{cyan}" stroke-width="1.5" stroke-linecap="round"/>')
 
-    # Power conduit wires from reactor right edge -> Contribution Matrix left bus (x=308)
+    # 5 primary conduit wires from Arc Reactor to the Matrix Power Bus (x=308)
     wire_routes = [
         (f"M {cx+70},{cy-28} L 235,{cy-28} L 265,68 L 308,68", cyan, "0s"),
-        (f"M {cx+74},{cy-14} L 245,{cy-14} L 270,90 L 308,90", blue, "0.3s"),
-        (f"M {cx+76},{cy} L 308,{cy}", cyan, "0.15s"),
-        (f"M {cx+74},{cy+14} L 245,{cy+14} L 270,134 L 308,134", violet, "0.45s"),
-        (f"M {cx+70},{cy+28} L 235,{cy+28} L 265,156 L 308,156", cyan, "0.6s"),
+        (f"M {cx+74},{cy-14} L 245,{cy-14} L 270,91 L 308,91", blue, "0.3s"),
+        (f"M {cx+76},{cy} L 308,{cy}", gold, "0.15s"),
+        (f"M {cx+74},{cy+14} L 245,{cy+14} L 270,137 L 308,137", blue, "0.45s"),
+        (f"M {cx+70},{cy+28} L 235,{cy+28} L 265,160 L 308,160", cyan, "0.6s"),
     ]
     wires_xml = []
     for path_d, wcol, delay in wire_routes:
         wires_xml.append(f'<path d="{path_d}" fill="none" stroke="{wire_casing}" stroke-width="4.5" stroke-linejoin="round"/>')
         wires_xml.append(f'<path d="{path_d}" fill="none" stroke="{wcol}" stroke-width="1.4" stroke-linejoin="round" opacity="0.45"/>')
-        wires_xml.append(f'<path class="wire-pulse" style="animation-delay:{delay}" d="{path_d}" fill="none" stroke="{wcol}" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="10 28"/>')
+        wires_xml.append(f'<path class="wire-pulse" style="animation-delay:{delay}" d="{path_d}" fill="none" stroke="{wcol}" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="12 28"/>')
 
-    # Power terminal sockets on contribution matrix frame
     sockets_xml = "".join(
         f'<rect x="303" y="{py-4}" width="8" height="8" rx="2" fill="{cyan}" stroke="{panel_bg}" stroke-width="1"/>'
-        for py in (68, 90, 112, 134, 156)
+        for py in (68, 91, 114, 137, 160)
     )
 
-    # Contribution Grid Cells (52 cols x 7 rows starting at gx0=326, gy0=62)
-    gx0, gy0 = 326, 64
+    gx0, gy0 = 326, 65
     cell_sz, cell_gap = 8.5, 2.2
     step = cell_sz + cell_gap
+    grid_end_x = gx0 + 51 * step + cell_sz
 
-    cells_xml = []
+    # 7 Horizontal energy bus tracks traveling right THROUGH the empty grid cells
+    grid_tracks_xml = []
+    for r_idx in range(7):
+        ry = gy0 + r_idx * step + cell_sz / 2.0
+        delay = f"{(r_idx * 0.35):.2f}s"
+        p_col = gold if r_idx == 3 else cyan
+        grid_tracks_xml.append(
+            f'<line x1="308" y1="{ry:.1f}" x2="{grid_end_x:.1f}" y2="{ry:.1f}" stroke="{wire_casing}" stroke-width="1.4" opacity="0.55"/>'
+            f'<line class="grid-pulse" style="animation-delay:{delay}" x1="308" y1="{ry:.1f}" x2="{grid_end_x:.1f}" y2="{ry:.1f}" stroke="{p_col}" stroke-width="1.8" stroke-dasharray="16 64" opacity="0.9"/>'
+        )
+
     if len(weeks) < 52:
-        # Pad gracefully if partial fixture
         pad_count = 52 - len(weeks)
         padded_weeks = [{"contributionDays": [{"contributionCount": 0}] * 7} for _ in range(pad_count)] + list(weeks)
     else:
         padded_weeks = weeks
 
+    cells_xml = []
     for w_idx, w in enumerate(padded_weeks):
         days = w.get("contributionDays", [])
         for d_idx in range(7):
             cnt = days[d_idx]["contributionCount"] if d_idx < len(days) else 0
-            if cnt == 0:
-                lvl = 0
-            elif cnt <= 2:
-                lvl = 1
-            elif cnt <= 6:
-                lvl = 2
-            elif cnt <= 14:
-                lvl = 3
-            else:
-                lvl = 4
             cx_cell = gx0 + w_idx * step
             cy_cell = gy0 + d_idx * step
-            cells_xml.append(f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" fill="{lvl_colors[lvl]}"/>')
+            if cnt == 0:
+                # Translucent hollow socket so traveling pulse is visible flowing along the empty grid
+                cells_xml.append(
+                    f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" '
+                    f'fill="{lvl_colors[0]}" fill-opacity="0.58" stroke="{border}" stroke-width="0.5"/>'
+                )
+            else:
+                if cnt <= 2:
+                    lvl = 1
+                elif cnt <= 6:
+                    lvl = 2
+                elif cnt <= 14:
+                    lvl = 3
+                else:
+                    lvl = 4
+                cap_rim = gold if lvl == 4 else cyan
+                # Stored-energy capacitor cell
+                cells_xml.append(
+                    f'<rect class="cap-cell" x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell_sz}" height="{cell_sz}" rx="2" '
+                    f'fill="{lvl_colors[lvl]}" stroke="{cap_rim}" stroke-width="0.9"/>'
+                )
+                if lvl >= 3:
+                    # Bright inner stored-charge core dot
+                    cells_xml.append(
+                        f'<circle class="core-glow" cx="{cx_cell + cell_sz/2:.1f}" cy="{cy_cell + cell_sz/2:.1f}" r="1.4" fill="#ffffff"/>'
+                    )
 
-    # Derive month labels dynamically from the actual 52-week calendar dates
     months_xml = ""
     last_month = None
     for w_idx, w in enumerate(padded_weeks):
@@ -693,66 +736,64 @@ def build_arc_reactor_graph_svg(calendar: dict, mode="dark") -> str:
                 m_lbl = datetime.strptime(d_str, "%Y-%m-%d").strftime("%b")
                 if m_lbl != last_month and w_idx <= 49:
                     mx = gx0 + w_idx * step
-                    months_xml += f'<text class="mono" x="{mx:.1f}" y="56" font-size="9" fill="{text_dim}">{m_lbl}</text>'
+                    months_xml += f'<text class="mono" x="{mx:.1f}" y="57" font-size="9" fill="{text_dim}">{m_lbl}</text>'
                     last_month = m_lbl
             except Exception:
                 pass
     if not months_xml:
         months = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]
         months_xml = "".join(
-            f'<text class="mono" x="{gx0 + idx * (51 * step / 11.0):.1f}" y="56" font-size="9" fill="{text_dim}">{m}</text>'
+            f'<text class="mono" x="{gx0 + idx * (51 * step / 11.0):.1f}" y="57" font-size="9" fill="{text_dim}">{m}</text>'
             for idx, m in enumerate(months)
         )
 
-    # Intensity Legend
     legend_xml = "".join(
-        f'<rect x="{815 + i * 12}" y="156" width="9" height="9" rx="2" fill="{lvl_colors[i]}"/>'
+        f'<rect x="{815 + i * 12}" y="160" width="9" height="9" rx="2" fill="{lvl_colors[i]}"/>'
         for i in range(5)
     )
 
-    # GitHub Octocat Silhouette Path (centered in 24x24, placed inside reactor core)
     octocat_path = "M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 218" width="100%" height="218">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 228" width="100%" height="228">
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {{
-        .reactor-ring, .wire-pulse, .core-glow {{ animation: none !important; }}
+        .reactor-ring, .wire-pulse, .grid-pulse, .core-glow, .cap-cell {{ animation: none !important; }}
       }}
       .reactor-ring {{
         transform-origin: {cx}px {cy}px;
         animation: spinReactor 24s linear infinite;
       }}
       .wire-pulse {{
-        animation: wireFlow 1.6s linear infinite;
+        animation: wireFlow 1.5s linear infinite;
+      }}
+      .grid-pulse {{
+        animation: gridFlow 2.6s linear infinite;
       }}
       .core-glow {{
-        animation: corePulse 2.4s ease-in-out infinite alternate;
+        animation: corePulse 2.2s ease-in-out infinite alternate;
       }}
-      @keyframes spinReactor {{
-        from {{ transform: rotate(0deg); }}
-        to {{ transform: rotate(360deg); }}
+      .cap-cell {{
+        animation: capCharge 3.0s ease-in-out infinite alternate;
       }}
-      @keyframes wireFlow {{
-        from {{ stroke-dashoffset: 38; }}
-        to {{ stroke-dashoffset: 0; }}
-      }}
-      @keyframes corePulse {{
-        from {{ opacity: 0.72; }}
-        to {{ opacity: 1.0; }}
-      }}
+      @keyframes spinReactor {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+      @keyframes wireFlow {{ from {{ stroke-dashoffset: 40; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes gridFlow {{ from {{ stroke-dashoffset: 80; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes corePulse {{ from {{ opacity: 0.72; }} to {{ opacity: 1.0; }} }}
+      @keyframes capCharge {{ from {{ opacity: 0.85; }} to {{ opacity: 1.0; }} }}
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     </style>
   </defs>
 
-  <rect width="920" height="218" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <rect width="920" height="228" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(920, 228, cyan, gold)}
 
-  <!-- Energy Conduit Wires from GitHub Arc Reactor to Contribution Matrix -->
+  <!-- Energy Conduit Wires from GitHub Arc Reactor to Matrix Power Bus -->
   <g>{"".join(wires_xml)}</g>
 
   <!-- Arc Reactor Chassis -->
-  <circle cx="{cx}" cy="{cy}" r="78" fill="{panel_bg}" stroke="{border}" stroke-width="2"/>
-  <circle cx="{cx}" cy="{cy}" r="73" fill="none" stroke="{blue}" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
+  <circle cx="{cx}" cy="{cy}" r="80" fill="{panel_bg}" stroke="{border}" stroke-width="2"/>
+  <circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="{gold}" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
   <g class="reactor-ring">
     {"".join(coils_xml)}
   </g>
@@ -764,26 +805,27 @@ def build_arc_reactor_graph_svg(calendar: dict, mode="dark") -> str:
     <path fill="{cyan}" d="{octocat_path}"/>
   </g>
 
-  <text class="mono" x="{cx}" y="204" font-size="8.5" font-weight="700" fill="{cyan}" text-anchor="middle" letter-spacing="1">GITHUB CORE // ARC REACTOR</text>
+  <text class="mono" x="{cx}" y="210" font-size="8.5" font-weight="700" fill="{cyan}" text-anchor="middle" letter-spacing="1">GITHUB CORE // ARC REACTOR</text>
 
-  <!-- Contribution Graph Panel (Powered by Arc Reactor) -->
-  <rect x="308" y="18" width="594" height="162" rx="8" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
-  <line x1="308" y1="24" x2="308" y2="174" stroke="{cyan}" stroke-width="2.5" opacity="0.8"/>
+  <!-- Contribution Matrix Panel (Powered by Arc Reactor) -->
+  <rect x="308" y="18" width="594" height="170" rx="8" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
+  <line x1="308" y1="24" x2="308" y2="182" stroke="{cyan}" stroke-width="2.5" opacity="0.85"/>
   {sockets_xml}
 
   <!-- Panel Header -->
-  <text class="mono" x="326" y="38" font-size="10.5" font-weight="700" fill="{cyan}" letter-spacing="0.8">CONTRIBUTION MATRIX // POWERED BY GITHUB</text>
-  <text class="mono" x="884" y="38" font-size="10" font-weight="600" fill="{text_dim}" text-anchor="end">{total_contribs:,} CONTRIBUTIONS (52 WEEKS)</text>
+  <text class="mono" x="326" y="38" font-size="10.5" font-weight="700" fill="{cyan}" letter-spacing="0.8">CAPACITOR MATRIX // POWERED BY GITHUB</text>
+  <text class="mono" x="884" y="38" font-size="10" font-weight="600" fill="{gold}" text-anchor="end">{total_contribs:,} STORED COMMITS</text>
 
-  <!-- Months & Contribution Squares -->
+  <!-- Month Headers + Traveling Energy Grid Buses + Commit Capacitors -->
   {months_xml}
+  <g>{"".join(grid_tracks_xml)}</g>
   <g>{"".join(cells_xml)}</g>
 
   <!-- Legend -->
-  <text class="mono" x="808" y="164" font-size="8.5" fill="{text_dim}" text-anchor="end">Less</text>
+  <text class="mono" x="808" y="168" font-size="8.5" fill="{text_dim}" text-anchor="end">Less</text>
   {legend_xml}
-  <text class="mono" x="880" y="164" font-size="8.5" fill="{text_dim}">More</text>
-  <text class="mono" x="605" y="204" font-size="8.5" fill="{text_dim}" text-anchor="middle">ENERGY BUS ACTIVE // SCHEDULED GRAPHQL TELEMETRY SYNC</text>
+  <text class="mono" x="880" y="168" font-size="8.5" fill="{text_dim}">More</text>
+  <text class="mono" x="605" y="210" font-size="8.5" fill="{text_dim}" text-anchor="middle">PULSE BUS ACTIVE // ENERGY FLOWS ALONG GRID TO COMMIT CAPACITORS</text>
 </svg>"""
 
 # --- 5. GITHUB STATS CARD (410x240) ---
@@ -818,6 +860,7 @@ def build_stats_card_svg(stats: dict, mode="dark") -> str:
         grade = "B"
         dash_offset = 180
 
+    gold = "#fbbf24" if is_dark else "#d97706"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 240" width="100%" height="240">
   <defs>
     <style>
@@ -826,13 +869,12 @@ def build_stats_card_svg(stats: dict, mode="dark") -> str:
     </style>
   </defs>
 
-  <rect width="410" height="240" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <rect width="410" height="240" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(410, 240, accent_cyan, gold)}
 
-  <!-- Title -->
-  <text class="mono" x="24" y="32" font-size="12" font-weight="700" fill="{accent_cyan}" letter-spacing="1">GITHUB METRICS</text>
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="{accent_cyan}" letter-spacing="1">SYS.METRICS // TELEMETRY</text>
 
-  <!-- Left: Metric Rows -->
-  <g transform="translate(24, 60)">
+  <g transform="translate(24, 64)">
     <text class="sans" x="0" y="0" font-size="13" fill="{text_secondary}">Total Stars:</text>
     <text class="mono" x="180" y="0" font-size="13" font-weight="700" fill="{text_primary}">{stars}</text>
 
@@ -849,18 +891,17 @@ def build_stats_card_svg(stats: dict, mode="dark") -> str:
     <text class="mono" x="180" y="112" font-size="13" font-weight="700" fill="{text_primary}">{contribs}</text>
   </g>
 
-  <!-- Right: Activity Grade Ring -->
   <g transform="translate(325, 125)">
-    <circle cx="0" cy="0" r="48" fill="none" stroke="{ring_bg}" stroke-width="7"/>
-    <circle cx="0" cy="0" r="48" fill="none" stroke="{accent_cyan}" stroke-width="7"
-            stroke-dasharray="301.59" stroke-dashoffset="{dash_offset}" stroke-linecap="round"
+    <circle cx="0" cy="0" r="56" fill="none" stroke="{border}" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="{ring_bg}" stroke-width="7"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="{accent_cyan}" stroke-width="7"
+            stroke-dasharray="289.0" stroke-dashoffset="{dash_offset}" stroke-linecap="round"
             transform="rotate(-90)"/>
-    <text class="mono" x="0" y="8" font-size="24" font-weight="800" fill="{text_primary}" text-anchor="middle">{grade}</text>
+    <text class="mono" x="0" y="8" font-size="24" font-weight="800" fill="{gold}" text-anchor="middle">{grade}</text>
     <text class="mono" x="0" y="24" font-size="8" fill="{text_secondary}" text-anchor="middle">ACTIVITY GRADE</text>
   </g>
 
-  <!-- Transparent grading formula note -->
-  <text class="mono" x="24" y="222" font-size="9" fill="{text_secondary}">Grade formula: commits &gt;= 1000 &amp; PRs &gt;= 10 &#8594; A+</text>
+  <text class="mono" x="24" y="220" font-size="9" fill="{text_secondary}">Grade formula: commits &gt;= 1000 &amp; PRs &gt;= 10 &#8594; A+</text>
 </svg>"""
 
 # --- 6. STREAK CARD (410x240) ---
@@ -880,6 +921,7 @@ def build_streak_card_svg(streak_data: dict, mode="dark") -> str:
     longest_streak = streak_data.get("longest_streak", 11)
     longest_range = streak_data.get("longest_range", "18 Sep 2026 - 28 Sep 2026")
 
+    cyan_acc = "#67e8f9" if is_dark else "#0284c7"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 240" width="100%" height="240">
   <defs>
     <style>
@@ -888,22 +930,21 @@ def build_streak_card_svg(streak_data: dict, mode="dark") -> str:
     </style>
   </defs>
 
-  <rect width="410" height="240" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <rect width="410" height="240" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(410, 240, cyan_acc, accent_gold)}
 
-  <text class="mono" x="24" y="32" font-size="12" font-weight="700" fill="{accent_gold}" letter-spacing="1">CONTRIBUTION STREAK</text>
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="{accent_gold}" letter-spacing="1">STREAK.CORE // UPTIME</text>
 
-  <!-- Left: Flame Ring for Current Streak -->
-  <g transform="translate(85, 125)">
-    <circle cx="0" cy="0" r="48" fill="none" stroke="{ring_bg}" stroke-width="7"/>
-    <circle cx="0" cy="0" r="48" fill="none" stroke="{accent_gold}" stroke-width="7"
-            stroke-dasharray="301.59" stroke-dashoffset="190" stroke-linecap="round"
+  <g transform="translate(88, 125)">
+    <circle cx="0" cy="0" r="56" fill="none" stroke="{border}" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="{ring_bg}" stroke-width="7"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="{accent_gold}" stroke-width="7"
+            stroke-dasharray="289.0" stroke-dashoffset="180" stroke-linecap="round"
             transform="rotate(-90)"/>
-    <!-- Flame Icon in center -->
     <path d="M 0 -18 C -10 -5, -12 6, -6 12 C -2 16, 2 16, 6 12 C 12 6, 10 -5, 0 -18 Z" fill="{accent_gold}"/>
     <text class="mono" x="0" y="30" font-size="16" font-weight="800" fill="{text_primary}" text-anchor="middle">{cur_streak} DAY</text>
   </g>
 
-  <!-- Right: Metrics -->
   <g transform="translate(180, 75)">
     <text class="sans" x="0" y="0" font-size="12" fill="{text_secondary}">Total Contributions:</text>
     <text class="mono" x="0" y="20" font-size="18" font-weight="700" fill="{text_primary}">{total_contribs:,}</text>
@@ -913,7 +954,7 @@ def build_streak_card_svg(streak_data: dict, mode="dark") -> str:
     <text class="mono" x="0" y="92" font-size="9" fill="{text_secondary}">{xml_escape(longest_range)}</text>
   </g>
 
-  <text class="mono" x="24" y="222" font-size="9" fill="{text_secondary}">Verified from GraphQL contributionCalendar</text>
+  <text class="mono" x="24" y="220" font-size="9" fill="{text_secondary}">Verified from GraphQL contributionCalendar</text>
 </svg>"""
 
 # --- 7. MOST USED LANGUAGES CARD (840x160) ---
@@ -968,8 +1009,9 @@ def build_languages_card_svg(langs_data: list, mode="dark") -> str:
     </clipPath>
   </defs>
 
-  <rect width="840" height="160" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text class="mono" x="30" y="32" font-size="12" font-weight="700" fill="{accent_cyan}" letter-spacing="1">MOST USED LANGUAGES // NON-FORK REPOSITORIES</text>
+  <rect width="840" height="160" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(840, 160, accent_cyan, "#fbbf24" if is_dark else "#d97706")}
+  <text class="mono" x="30" y="32" font-size="11.5" font-weight="700" fill="{accent_cyan}" letter-spacing="1">LANG.SPECTRUM // ALLOCATION</text>
 
   <g clip-path="url(#langBarClip)">
     {segments}
@@ -1010,8 +1052,9 @@ def build_contributors_card_svg(top_repos: list, mode="dark") -> str:
     </style>
   </defs>
 
-  <rect width="410" height="260" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text class="mono" x="24" y="32" font-size="12" font-weight="700" fill="{accent_cyan}" letter-spacing="1">TOP CONTRIBUTED REPOSITORIES</text>
+  <rect width="410" height="260" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(410, 260, accent_cyan, "#fbbf24" if is_dark else "#d97706")}
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="{accent_cyan}" letter-spacing="1">SECTOR ALLOCATION // TOP REPOS</text>
   {rows_xml}
 </svg>"""
 
@@ -1019,10 +1062,10 @@ def build_contributors_card_svg(top_repos: list, mode="dark") -> str:
 
 def build_quote_card_svg(mode="dark") -> str:
     is_dark = (mode == "dark")
-    bg = "#141026" if is_dark else "#f5f3ff"
-    border = "#4c1d95" if is_dark else "#ddd6fe"
-    quote_color = "#2dd4bf" if is_dark else "#0d9488"
-    author_color = "#a78bfa" if is_dark else "#7c3aed"
+    bg = "#080b12" if is_dark else "#ffffff"
+    border = "#263044" if is_dark else "#e2e8f0"
+    quote_color = "#67e8f9" if is_dark else "#0284c7"
+    author_color = "#fbbf24" if is_dark else "#d97706"
     text_secondary = "#94a3b8" if is_dark else "#64748b"
 
     quotes = [
@@ -1058,9 +1101,13 @@ def build_quote_card_svg(mode="dark") -> str:
     if curr:
         lines.append(" ".join(curr))
 
+    wrapped = lines[:4]
     quote_tspan = ""
-    for idx, l in enumerate(lines[:4]):
-        quote_tspan += f'<tspan x="24" dy="{22 if idx > 0 else 0}">"{xml_escape(l)}"</tspan>\n' if idx == 0 else f'<tspan x="24" dy="22">{xml_escape(l)}</tspan>\n'
+    for idx, l in enumerate(wrapped):
+        prefix = '"' if idx == 0 else ''
+        suffix = '"' if idx == len(wrapped) - 1 else ''
+        dy = 22 if idx > 0 else 0
+        quote_tspan += f'<tspan x="24" dy="{dy}">{prefix}{xml_escape(l)}{suffix}</tspan>\n'
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 260" width="100%" height="260">
   <defs>
@@ -1070,8 +1117,9 @@ def build_quote_card_svg(mode="dark") -> str:
     </style>
   </defs>
 
-  <rect width="410" height="260" rx="8" fill="{bg}" stroke="{border}" stroke-width="1.5"/>
-  <text class="mono" x="24" y="32" font-size="11" font-weight="700" fill="{author_color}" letter-spacing="1">QUOTE OF THE DAY</text>
+  <rect width="410" height="260" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  {hud_corners_xml(410, 260, quote_color, author_color)}
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="{author_color}" letter-spacing="1">DIRECTIVE // DAILY TRANSMISSION</text>
 
   <text class="sans" x="24" y="85" font-size="14" font-weight="500" fill="{quote_color}">
     {quote_tspan}
@@ -1109,7 +1157,8 @@ def build_closing_strip_svg(mode="dark") -> str:
     </style>
   </defs>
 
-  <rect width="1280" height="120" fill="{bg}"/>
+  <rect width="1280" height="120" fill="{bg}" rx="8"/>
+  {hud_corners_xml(1280, 120, accent_cyan, "#fbbf24" if is_dark else "#d97706")}
 
   <!-- Architectural Isometric Skyline Silhouette -->
   <polygon points="0,120 0,88 45,76 90,88 90,120" fill="{skyline_back}"/>

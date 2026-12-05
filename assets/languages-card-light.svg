@@ -9,8 +9,9 @@
     </clipPath>
   </defs>
 
-  <rect width="840" height="160" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text class="mono" x="30" y="32" font-size="12" font-weight="700" fill="#0284c7" letter-spacing="1">MOST USED LANGUAGES // NON-FORK REPOSITORIES</text>
+  <rect width="840" height="160" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M8,22V8H22 M818,8H832V22 M8,138V152H22 M818,152H832V138" fill="none" stroke="#0284c7" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#d97706"/><rect x="830" y="7" width="3" height="3" fill="#d97706"/><rect x="7" y="150" width="3" height="3" fill="#d97706"/><rect x="830" y="150" width="3" height="3" fill="#d97706"/>
+  <text class="mono" x="30" y="32" font-size="11.5" font-weight="700" fill="#0284c7" letter-spacing="1">LANG.SPECTRUM // ALLOCATION</text>
 
   <g clip-path="url(#langBarClip)">
     <rect x="30.0" y="55" width="387.0" height="14" fill="#3572A5"/>

@@ -6,8 +6,9 @@
     </style>
   </defs>
 
-  <rect width="410" height="260" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text class="mono" x="24" y="32" font-size="12" font-weight="700" fill="#0284c7" letter-spacing="1">TOP CONTRIBUTED REPOSITORIES</text>
+  <rect width="410" height="260" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M8,22V8H22 M388,8H402V22 M8,238V252H22 M388,252H402V238" fill="none" stroke="#0284c7" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#d97706"/><rect x="400" y="7" width="3" height="3" fill="#d97706"/><rect x="7" y="250" width="3" height="3" fill="#d97706"/><rect x="400" y="250" width="3" height="3" fill="#d97706"/>
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="#0284c7" letter-spacing="1">SECTOR ALLOCATION // TOP REPOS</text>
   
     <g transform="translate(24, 65)">
       <text class="mono" x="0" y="0" font-size="12" font-weight="600" fill="#0f172a">SagaRSonaR</text>

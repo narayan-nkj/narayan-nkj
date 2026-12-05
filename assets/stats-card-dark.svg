@@ -6,18 +6,17 @@
     </style>
   </defs>
 
-  <rect width="410" height="240" rx="8" fill="#080b12" stroke="#263044" stroke-width="1"/>
+  <rect width="410" height="240" rx="10" fill="#080b12" stroke="#263044" stroke-width="1"/>
+  <path d="M8,22V8H22 M388,8H402V22 M8,218V232H22 M388,232H402V218" fill="none" stroke="#67e8f9" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#fbbf24"/><rect x="400" y="7" width="3" height="3" fill="#fbbf24"/><rect x="7" y="230" width="3" height="3" fill="#fbbf24"/><rect x="400" y="230" width="3" height="3" fill="#fbbf24"/>
 
-  <!-- Title -->
-  <text class="mono" x="24" y="32" font-size="12" font-weight="700" fill="#67e8f9" letter-spacing="1">GITHUB METRICS</text>
+  <text class="mono" x="24" y="32" font-size="11.5" font-weight="700" fill="#67e8f9" letter-spacing="1">SYS.METRICS // TELEMETRY</text>
 
-  <!-- Left: Metric Rows -->
-  <g transform="translate(24, 60)">
+  <g transform="translate(24, 64)">
     <text class="sans" x="0" y="0" font-size="13" fill="#94a3b8">Total Stars:</text>
     <text class="mono" x="180" y="0" font-size="13" font-weight="700" fill="#f1f5f9">0</text>
 
     <text class="sans" x="0" y="28" font-size="13" fill="#94a3b8">Commits (Past Year):</text>
-    <text class="mono" x="180" y="28" font-size="13" font-weight="700" fill="#f1f5f9">1,688</text>
+    <text class="mono" x="180" y="28" font-size="13" font-weight="700" fill="#f1f5f9">1,689</text>
 
     <text class="sans" x="0" y="56" font-size="13" fill="#94a3b8">Pull Requests:</text>
     <text class="mono" x="180" y="56" font-size="13" font-weight="700" fill="#f1f5f9">11</text>
@@ -29,16 +28,15 @@
     <text class="mono" x="180" y="112" font-size="13" font-weight="700" fill="#f1f5f9">6</text>
   </g>
 
-  <!-- Right: Activity Grade Ring -->
   <g transform="translate(325, 125)">
-    <circle cx="0" cy="0" r="48" fill="none" stroke="#1e293b" stroke-width="7"/>
-    <circle cx="0" cy="0" r="48" fill="none" stroke="#67e8f9" stroke-width="7"
-            stroke-dasharray="301.59" stroke-dashoffset="60" stroke-linecap="round"
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#263044" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#1e293b" stroke-width="7"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#67e8f9" stroke-width="7"
+            stroke-dasharray="289.0" stroke-dashoffset="60" stroke-linecap="round"
             transform="rotate(-90)"/>
-    <text class="mono" x="0" y="8" font-size="24" font-weight="800" fill="#f1f5f9" text-anchor="middle">A+</text>
+    <text class="mono" x="0" y="8" font-size="24" font-weight="800" fill="#fbbf24" text-anchor="middle">A+</text>
     <text class="mono" x="0" y="24" font-size="8" fill="#94a3b8" text-anchor="middle">ACTIVITY GRADE</text>
   </g>
 
-  <!-- Transparent grading formula note -->
-  <text class="mono" x="24" y="222" font-size="9" fill="#94a3b8">Grade formula: commits &gt;= 1000 &amp; PRs &gt;= 10 &#8594; A+</text>
+  <text class="mono" x="24" y="220" font-size="9" fill="#94a3b8">Grade formula: commits &gt;= 1000 &amp; PRs &gt;= 10 &#8594; A+</text>
 </svg>

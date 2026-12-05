@@ -14,7 +14,8 @@
     </style>
   </defs>
 
-  <rect width="1280" height="120" fill="#080b12"/>
+  <rect width="1280" height="120" fill="#080b12" rx="8"/>
+  <path d="M8,22V8H22 M1258,8H1272V22 M8,98V112H22 M1258,112H1272V98" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.85"/><rect x="7" y="7" width="3" height="3" fill="#fbbf24"/><rect x="1270" y="7" width="3" height="3" fill="#fbbf24"/><rect x="7" y="110" width="3" height="3" fill="#fbbf24"/><rect x="1270" y="110" width="3" height="3" fill="#fbbf24"/>
 
   <!-- Architectural Isometric Skyline Silhouette -->
   <polygon points="0,120 0,88 45,76 90,88 90,120" fill="#101724"/>
