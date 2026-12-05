@@ -10,12 +10,12 @@
   <text class="mono" x="24" y="32" font-size="11" font-weight="700" fill="#a78bfa" letter-spacing="1">QUOTE OF THE DAY</text>
 
   <text class="sans" x="24" y="85" font-size="14" font-weight="500" fill="#2dd4bf">
-    <tspan x="24" dy="0">"There are only two hard things in Computer"</tspan>
-<tspan x="24" dy="22">Science: cache invalidation and naming</tspan>
-<tspan x="24" dy="22">things.</tspan>
+    <tspan x="24" dy="0">"Walking on water and developing software"</tspan>
+<tspan x="24" dy="22">from a specification are easy if both are</tspan>
+<tspan x="24" dy="22">frozen.</tspan>
 
   </text>
 
-  <text class="mono" x="24" y="210" font-size="12" font-weight="700" fill="#a78bfa">&#8212; Phil Karlton</text>
+  <text class="mono" x="24" y="210" font-size="12" font-weight="700" fill="#a78bfa">&#8212; Edward V. Berard</text>
   <text class="mono" x="24" y="235" font-size="9" fill="#94a3b8">Synchronized daily via quotes.json</text>
 </svg>

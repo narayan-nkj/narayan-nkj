@@ -137,127 +137,273 @@ def render_pixel_text(text: str, start_x: int, start_y: int, pixel_size: int = 4
             for row_idx in range(7):
                 if (col_val >> row_idx) & 1:
                     x = curr_x + col_idx * pixel_size
-                    y = start_y + (6 - row_idx) * pixel_size
+                    y = start_y + row_idx * pixel_size
                     rects.append(f'<rect x="{x}" y="{y}" width="{pixel_size}" height="{pixel_size}" fill="{color}"/>')
         curr_x += 6 * pixel_size
     return "\n    ".join(rects)
 
-# --- 1. PIXEL-ART TOP BANNER (1280x320) ---
+# --- 1. ISOMETRIC GITHUB REPOSITORY CITY BANNER (1280x500) ---
 
-def build_banner_pixel_svg(mode="dark") -> str:
+def build_city_banner_svg(repo_metrics: dict = None, mode: str = "dark") -> str:
+    """
+    Renders an architectural isometric GitHub City representing narayan-nkj's public repositories.
+    Fills 100% of 1280x500 edge-to-edge using compact SVG <defs>/<use> symbols.
+    """
     is_dark = (mode == "dark")
-    sky_bg = "#080b12" if is_dark else "#f0f4f8"
-    water_bg = "#0d131f" if is_dark else "#e2e8f0"
-    sonar_cone = "rgba(96,165,250,0.18)" if is_dark else "rgba(37,99,235,0.12)"
-    text_primary = "#f1f5f9" if is_dark else "#0f172a"
-    text_dim = "#94a3b8" if is_dark else "#475569"
-    accent_cyan = "#67e8f9" if is_dark else "#0284c7"
-    accent_violet = "#a78bfa" if is_dark else "#7c3aed"
-    accent_gold = "#fbbf24"
-    boat_hull = "#1e293b" if is_dark else "#475569"
+    if repo_metrics is None:
+        repo_metrics = {}
 
-    # Stars
-    stars_xml = ""
-    star_coords = [(120, 40), (280, 25), (460, 50), (620, 30), (810, 45), (990, 20), (1150, 60), (350, 75), (740, 85)]
-    for sx, sy in star_coords:
-        stars_xml += f'<rect x="{sx}" y="{sy}" width="3" height="3" fill="#ffffff" opacity="0.8"/>\n'
+    bg = "#080b12" if is_dark else "#e6ebf2"
+    road_fill = "#111827" if is_dark else "#cfd7e3"
+    road_line = "#283548" if is_dark else "#f8fafc"
+    plaza_fill = "#162032" if is_dark else "#dde4ee"
+    park_fill = "#122624" if is_dark else "#d6e5dc"
+    tree_top = "#1f6f5b" if is_dark else "#7fa693"
+    tree_side = "#144d3f" if is_dark else "#5e8572"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="100%" height="100%">
+    b_top = "#243044" if is_dark else "#ffffff"
+    b_left = "#182233" if is_dark else "#dce3ed"
+    b_right = "#101724" if is_dark else "#b9c4d4"
+    b_stroke = "#334155" if is_dark else "#7a889e"
+    win_col = "#3b4c68" if is_dark else "#9aa8bc"
+
+    hud_bg = "rgba(15,23,42,0.88)" if is_dark else "rgba(255,255,255,0.92)"
+    hud_border = "#334155" if is_dark else "#cbd5e1"
+    hud_text = "#f1f5f9" if is_dark else "#0f172a"
+    hud_dim = "#94a3b8" if is_dark else "#475569"
+    rail_col = "#475569" if is_dark else "#94a3b8"
+    rail_top = "#64748b" if is_dark else "#cbd5e1"
+    train_col = "#38bdf8" if is_dark else "#2563eb"
+
+    TW, TH = 44.0, 22.0
+    OX, OY = 640.0, -50.0
+
+    def iso(gx: float, gy: float, gz: float = 0.0):
+        return (int(round(OX + (gx - gy) * TW)), int(round(OY + (gx + gy) * TH - gz)))
+
+    def pts_str(pts):
+        return " ".join(f"{p[0]},{p[1]}" for p in pts)
+
+    # Local origin helper for reusable <defs> symbols centered at (0, 0) = iso(0, 0, 0)
+    def liso(dx: float, dy: float, dz: float = 0.0):
+        return (int(round((dx - dy) * TW)), int(round((dx + dy) * TH - dz)))
+
+    def sym_box(dx, dy, w, d, h, z0=0.0):
+        ptn, pte, pts_, ptw = liso(dx, dy, z0 + h), liso(dx + w, dy, z0 + h), liso(dx + w, dy + d, z0 + h), liso(dx, dy + d, z0 + h)
+        pbe, pbs, pbw = liso(dx + w, dy, z0), liso(dx + w, dy + d, z0), liso(dx, dy + d, z0)
+        return (
+            f'<polygon class="bl" points="{pts_str([ptw, pts_, pbs, pbw])}"/>'
+            f'<polygon class="br" points="{pts_str([pts_, pte, pbe, pbs])}"/>'
+            f'<polygon class="bt" points="{pts_str([ptn, pte, pts_, ptw])}"/>'
+        )
+
+    def sym_gable(dx, dy, w, d, hw, hr):
+        rw, re = liso(dx, dy + d / 2, hw + hr), liso(dx + w, dy + d / 2, hw + hr)
+        cne, cse, csw = liso(dx + w, dy, hw), liso(dx + w, dy + d, hw), liso(dx, dy + d, hw)
+        return sym_box(dx, dy, w, d, hw) + f'<polygon class="bl" points="{pts_str([csw, cse, re, rw])}"/><polygon class="br" points="{pts_str([cse, cne, re])}"/>'
+
+    # Tile diamond vertices relative to (0, 0)
+    d0, d1, d2, d3 = liso(0, 0), liso(1, 0), liso(1, 1), liso(0, 1)
+    tile_pts = pts_str([d0, d1, d2, d3])
+
+    # Predefined compact reusable symbols
+    sym_houses = sym_gable(0.12, 0.12, 0.34, 0.34, 14, 10) + sym_gable(0.54, 0.52, 0.34, 0.34, 15, 11)
+    sym_mid1 = sym_box(0.14, 0.14, 0.72, 0.72, 34) + f'<path class="wl" d="M{liso(0.2,0.86,12)[0]},{liso(0.2,0.86,12)[1]}L{liso(0.8,0.86,12)[0]},{liso(0.8,0.86,12)[1]}M{liso(0.2,0.86,24)[0]},{liso(0.2,0.86,24)[1]}L{liso(0.8,0.86,24)[0]},{liso(0.8,0.86,24)[1]}M{liso(0.86,0.8,12)[0]},{liso(0.86,0.8,12)[1]}L{liso(0.86,0.2,12)[0]},{liso(0.86,0.2,12)[1]}M{liso(0.86,0.8,24)[0]},{liso(0.86,0.8,24)[1]}L{liso(0.86,0.2,24)[0]},{liso(0.86,0.2,24)[1]}"/>'
+    sym_mid2 = sym_box(0.12, 0.12, 0.76, 0.76, 30) + sym_box(0.24, 0.24, 0.52, 0.52, 20, z0=30)
+    sym_mid3 = sym_box(0.16, 0.16, 0.68, 0.68, 52) + f'<path class="wl" d="M{liso(0.22,0.84,14)[0]},{liso(0.22,0.84,14)[1]}L{liso(0.78,0.84,14)[0]},{liso(0.78,0.84,14)[1]}M{liso(0.22,0.84,28)[0]},{liso(0.22,0.84,28)[1]}L{liso(0.78,0.84,28)[0]},{liso(0.78,0.84,28)[1]}M{liso(0.22,0.84,42)[0]},{liso(0.22,0.84,42)[1]}L{liso(0.78,0.84,42)[0]},{liso(0.78,0.84,42)[1]}"/>'
+
+    # Park symbol with circular plaza and 4 geometric trees
+    pc_l = liso(0.5, 0.5)
+    tree_polys = []
+    for tx, ty in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)]:
+        tpx, tpy = liso(tx, ty)
+        tree_polys.append(f'<ellipse cx="{tpx}" cy="{tpy}" rx="5" ry="2.5" fill="{tree_side}" opacity="0.4"/><polygon class="tr" points="{tpx-4},{tpy-1} {tpx},{tpy-12} {tpx+4},{tpy-1}"/>')
+    sym_park = f'<polygon class="pk" points="{tile_pts}"/><ellipse class="pz" cx="{pc_l[0]}" cy="{pc_l[1]}" rx="12" ry="6"/>{"".join(tree_polys)}'
+
+    def draw_hero_tower(gx, gy, h, crown_colors):
+        def hbox(x0, y0, w, d, bh, z0=0.0, col_override=None):
+            ptn, pte, pts_, ptw = iso(x0, y0, z0 + bh), iso(x0 + w, y0, z0 + bh), iso(x0 + w, y0 + d, z0 + bh), iso(x0, y0 + d, z0 + bh)
+            pbe, pbs, pbw = iso(x0 + w, y0, z0), iso(x0 + w, y0 + d, z0), iso(x0, y0 + d, z0)
+            if col_override:
+                ft, fl, fr = col_override
+                return f'<polygon class="bs" points="{pts_str([ptw, pts_, pbs, pbw])}" fill="{fl}"/><polygon class="bs" points="{pts_str([pts_, pte, pbe, pbs])}" fill="{fr}"/><polygon class="bs" points="{pts_str([ptn, pte, pts_, ptw])}" fill="{ft}"/>'
+            return f'<polygon class="bl" points="{pts_str([ptw, pts_, pbs, pbw])}"/><polygon class="br" points="{pts_str([pts_, pte, pbe, pbs])}"/><polygon class="bt" points="{pts_str([ptn, pte, pts_, ptw])}"/>'
+
+        out = [hbox(gx + 0.14, gy + 0.14, 0.72, 0.72, h)]
+        w_cmds = []
+        for s in range(1, int(h // 12)):
+            wz = s * 12
+            wl1, wl2 = iso(gx + 0.22, gy + 0.86, wz), iso(gx + 0.78, gy + 0.86, wz)
+            wr1, wr2 = iso(gx + 0.86, gy + 0.78, wz), iso(gx + 0.86, gy + 0.22, wz)
+            w_cmds.append(f"M{wl1[0]},{wl1[1]}L{wl2[0]},{wl2[1]}M{wr1[0]},{wr1[1]}L{wr2[0]},{wr2[1]}")
+        if w_cmds:
+            out.append(f'<path class="wl" d="{"".join(w_cmds)}"/>')
+        out.append(hbox(gx + 0.12, gy + 0.12, 0.76, 0.76, 12.0, z0=h, col_override=crown_colors))
+        return "".join(out)
+
+    def draw_cylinder_tower(gx, gy, h, rings=True, dome=False):
+        cx_p, cy_p = iso(gx + 0.5, gy + 0.5, 0)
+        rx, ry = 16, 8
+        parts = [
+            f'<path class="bl" d="M{cx_p-rx},{cy_p}V{cy_p-h}A{rx},{ry} 0 0 1 {cx_p+rx},{cy_p-h}V{cy_p}A{rx},{ry} 0 0 1 {cx_p-rx},{cy_p}Z"/>',
+            f'<path class="brs" d="M{cx_p},{cy_p+ry}V{cy_p-h+ry}A{rx},{ry} 0 0 0 {cx_p+rx},{cy_p-h}V{cy_p}A{rx},{ry} 0 0 1 {cx_p},{cy_p+ry}Z"/>',
+        ]
+        if rings:
+            r_cmds = [f"M{cx_p-rx},{cy_p-rz}A{rx},{ry} 0 0 0 {cx_p+rx},{cy_p-rz}" for rz in range(12, int(h), 12)]
+            if r_cmds:
+                parts.append(f'<path class="wl" d="{"".join(r_cmds)}"/>')
+        if dome:
+            parts.append(f'<path class="bt" d="M{cx_p-rx},{cy_p-h}A{rx},{int(rx*0.9)} 0 0 1 {cx_p+rx},{cy_p-h}A{rx},{ry} 0 0 1 {cx_p-rx},{cy_p-h}Z"/>')
+        else:
+            parts.append(f'<ellipse class="bt" cx="{cx_p}" cy="{cy_p-h}" rx="{rx}" ry="{ry}"/>')
+        return "".join(parts)
+
+    # 8 Public Repository Landmark Skyscrapers (placed in central downtown, non-road blocks)
+    repo_landmarks = {
+        (8, 5):  ("SagaRSonaR",              "SagaRSonaR",       ("#3b82f6", "#2563eb", "#1d4ed8"), "#2563eb"),
+        (11, 5): ("SIH26060",                "SIH26060",         ("#10b981", "#059669", "#047857"), "#059669"),
+        (10, 8): ("claimcheck-retail-media", "ClaimCheck",       ("#ec4899", "#db2777", "#be185d"), "#db2777"),
+        (5, 8):  ("phantomdeps",             "phantomdeps",      ("#8b5cf6", "#6366f1", "#4338ca"), "#4f46e5"),
+        (7, 7):  ("flow-shield-core",        "flow-shield-core", ("#22d3ee", "#06b6d4", "#0e7490"), "#0891b2"),
+        (4, 10): ("Taskflow",                "Taskflow",         ("#fbbf24", "#f59e0b", "#b45309"), "#d97706"),
+        (7, 11): ("Narayan.nkj",             "Narayan.nkj",      ("#38bdf8", "#0284c7", "#0369a1"), "#0284c7"),
+        (13, 8): ("phoenix-protocol",        "phoenix-protocol", ("#fb7185", "#f43f5e", "#be123c"), "#e11d48"),
+    }
+
+    parks = {(2, 11), (8, 10), (11, 2), (5, 2), (14, 7), (2, 5), (14, 11), (5, 14), (1, 1)}
+    cyl_towers = {(5, 5): (105, True, True), (8, 13): (52, False, True), (13, 5): (48, False, True)}
+
+    # Broad tile sweep ensuring 100% edge-to-edge coverage of 1280x500 frame
+    tiles = []
+    for gx in range(-14, 30):
+        for gy in range(-14, 30):
+            cx_t, cy_t = iso(gx + 0.5, gy + 0.5, 0)
+            if -70 <= cx_t <= 1350 and -70 <= cy_t <= 590:
+                tiles.append((gx + gy, gx, gy))
+    tiles.sort()
+
+    ground_layer = []
+    city_layer = []
+    labels_layer = []
+
+    for _, gx, gy in tiles:
+        ox, oy = iso(gx, gy)
+        is_road_x = (gx % 3 == 0)
+        is_road_y = (gy % 3 == 0)
+
+        if is_road_x or is_road_y:
+            ground_layer.append(f'<use href="#rd" x="{ox}" y="{oy}"/>')
+            if not (is_road_x and is_road_y) and (gx + gy) % 4 == 0:
+                vx, vy = iso(gx + 0.45, gy + 0.45, 0)
+                car_col = "#38bdf8" if (is_dark and (gx * gy) % 5 == 0) else ("#64748b" if is_dark else "#334155")
+                city_layer.append(f'<rect x="{vx-4}" y="{vy-3}" width="7" height="3" rx="1" fill="{car_col}"/>')
+            continue
+
+        if (gx, gy) in parks:
+            ground_layer.append(f'<use href="#pk" x="{ox}" y="{oy}"/>')
+            continue
+
+        ground_layer.append(f'<use href="#pz" x="{ox}" y="{oy}"/>')
+
+        if (gx, gy) in repo_landmarks:
+            rname, disp_name, crown_cols, pill_bg = repo_landmarks[(gx, gy)]
+            commits = repo_metrics.get(rname, {}).get("commits", 60)
+            base_h = min(160, max(88, 84 + int(math.sqrt(commits) * 4.8)))
+            city_layer.append(draw_hero_tower(gx, gy, base_h, crown_cols))
+            sp_b = iso(gx + 0.5, gy + 0.5, base_h + 12)
+            sp_t = iso(gx + 0.5, gy + 0.5, base_h + 30)
+            city_layer.append(f'<line x1="{sp_b[0]}" y1="{sp_b[1]}" x2="{sp_t[0]}" y2="{sp_t[1]}" stroke="{crown_cols[0]}" stroke-width="1.5"/>')
+            city_layer.append(f'<circle class="spire-beacon" cx="{sp_t[0]}" cy="{sp_t[1]}" r="2.2" fill="{crown_cols[0]}"/>')
+
+            pill_w = int(max(62, len(disp_name) * 5.8 + 16))
+            px = int(sp_t[0] - pill_w / 2)
+            py = int(sp_t[1] - 23)
+            labels_layer.append(
+                f'<line x1="{sp_t[0]}" y1="{sp_t[1]}" x2="{sp_t[0]}" y2="{py+16}" stroke="{pill_bg}" stroke-width="0.9" stroke-dasharray="2,2"/>'
+                f'<rect x="{px}" y="{py}" width="{pill_w}" height="17" rx="4" fill="{pill_bg}" stroke="#ffffff" stroke-width="0.6"/>'
+                f'<text class="mono" x="{sp_t[0]}" y="{py+11.5}" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">{xml_escape(disp_name)}</text>'
+            )
+            continue
+
+        if (gx, gy) in cyl_towers:
+            ch, rings, dome = cyl_towers[(gx, gy)]
+            city_layer.append(draw_cylinder_tower(gx, gy, ch, rings=rings, dome=dome))
+            continue
+
+        seed = abs((gx * 73 + gy * 137) % 100)
+        dist_center = abs(gx - 8) + abs(gy - 7)
+        if dist_center > 9 or seed < 30:
+            city_layer.append(f'<use href="#gh" x="{ox}" y="{oy}"/>')
+        elif seed < 60:
+            city_layer.append(f'<use href="#m1" x="{ox}" y="{oy}"/>')
+        elif seed < 82:
+            city_layer.append(f'<use href="#m2" x="{ox}" y="{oy}"/>')
+        else:
+            city_layer.append(f'<use href="#m3" x="{ox}" y="{oy}"/>')
+
+    # Elevated Monorail Viaduct routed cleanly along road corridor gy=6.2 -> gx=12.2
+    rail_start = iso(0.0, 6.4, 24)
+    rail_mid = iso(12.4, 6.4, 24)
+    rail_end = iso(12.4, 0.0, 24)
+    viaduct_xml = []
+    for p_gx, p_gy in [(2.0, 6.4), (5.0, 6.4), (8.0, 6.4), (11.0, 6.4), (12.4, 4.0), (12.4, 1.5)]:
+        pb, pt = iso(p_gx, p_gy, 0), iso(p_gx, p_gy, 24)
+        viaduct_xml.append(f'<line x1="{pb[0]}" y1="{pb[1]}" x2="{pt[0]}" y2="{pt[1]}" stroke="{rail_col}" stroke-width="3"/>')
+    viaduct_xml.append(f'<polyline points="{pts_str([rail_start, rail_mid, rail_end])}" fill="none" stroke="{rail_col}" stroke-width="5" stroke-linejoin="round"/>')
+    viaduct_xml.append(f'<polyline points="{pts_str([rail_start, rail_mid, rail_end])}" fill="none" stroke="{rail_top}" stroke-width="2" stroke-linejoin="round"/>')
+    tr_a, tr_b = iso(3.2, 6.4, 27), iso(4.4, 6.4, 27)
+    viaduct_xml.append(f'<line class="monorail-car" x1="{tr_a[0]}" y1="{tr_a[1]}" x2="{tr_b[0]}" y2="{tr_b[1]}" stroke="{train_col}" stroke-width="5" stroke-linecap="round"/>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="100%" height="100%">
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {{
-        .ping-ring, .mast-light, .sweep-beam {{ animation: none !important; }}
+        .spire-beacon, .monorail-car {{ animation: none !important; }}
       }}
-      .ping-ring {{
-        transform-origin: 920px 220px;
-        animation: sonarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
-      }}
-      .ping-ring-2 {{
-        transform-origin: 920px 220px;
-        animation: sonarPing 3s cubic-bezier(0, 0.2, 0.8, 1) infinite 1.5s;
-      }}
-      .mast-light {{
-        animation: blinkLight 1.8s steps(2, start) infinite;
-      }}
-      .sweep-beam {{
-        transform-origin: 920px 150px;
-        animation: coneSweep 4s ease-in-out infinite alternate;
-      }}
-      @keyframes sonarPing {{
-        0% {{ r: 10px; opacity: 0.9; }}
-        100% {{ r: 85px; opacity: 0; }}
-      }}
-      @keyframes blinkLight {{
-        to {{ visibility: hidden; }}
-      }}
-      @keyframes coneSweep {{
-        from {{ transform: rotate(-15deg); }}
-        to {{ transform: rotate(15deg); }}
-      }}
-      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-      .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
+      .bt{{fill:{b_top};stroke:{b_stroke};stroke-width:.7;stroke-linejoin:round}}
+      .bl{{fill:{b_left};stroke:{b_stroke};stroke-width:.7;stroke-linejoin:round}}
+      .br{{fill:{b_right};stroke:{b_stroke};stroke-width:.7;stroke-linejoin:round}}
+      .brs{{fill:{b_right};opacity:.75}}
+      .bs{{stroke:{b_stroke};stroke-width:.7;stroke-linejoin:round}}
+      .wl{{fill:none;stroke:{win_col};stroke-width:.6;opacity:.65}}
+      .rd{{fill:{road_fill};stroke:{road_line};stroke-width:.4;stroke-opacity:.45}}
+      .pz{{fill:{plaza_fill};stroke:{b_stroke};stroke-width:.4}}
+      .pk{{fill:{park_fill};stroke:{b_stroke};stroke-width:.5}}
+      .tr{{fill:{tree_top};stroke:{b_stroke};stroke-width:.4}}
+      .spire-beacon {{ animation: beaconPulse 2.4s ease-in-out infinite alternate; }}
+      .monorail-car {{ animation: glideTrain 8s ease-in-out infinite alternate; }}
+      @keyframes beaconPulse {{ from {{ opacity: 0.5; }} to {{ opacity: 1.0; }} }}
+      @keyframes glideTrain {{ from {{ transform: translate(0px, 0px); }} to {{ transform: translate(88px, 44px); }} }}
+      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     </style>
+    <polygon id="rd" class="rd" points="{tile_pts}"/>
+    <polygon id="pz" class="pz" points="{tile_pts}"/>
+    <g id="pk">{sym_park}</g>
+    <g id="gh">{sym_houses}</g>
+    <g id="m1">{sym_mid1}</g>
+    <g id="m2">{sym_mid2}</g>
+    <g id="m3">{sym_mid3}</g>
+    <clipPath id="cityFrame-{mode}"><rect width="1280" height="500" rx="10"/></clipPath>
   </defs>
-
-  <!-- Sky & Water Canvas -->
-  <rect width="1280" height="150" fill="{sky_bg}"/>
-  <rect y="150" width="1280" height="170" fill="{water_bg}"/>
-
-  <!-- Pixel Stars -->
-  {stars_xml}
-
-  <!-- Moon / Celestial Orb -->
-  <rect x="1180" y="30" width="24" height="24" fill="{accent_cyan}" opacity="0.85"/>
-  <rect x="1184" y="34" width="16" height="16" fill="{sky_bg}"/>
-
-  <!-- Waterline -->
-  <line x1="0" y1="150" x2="1280" y2="150" stroke="{accent_cyan}" stroke-width="2" stroke-dasharray="8,4" opacity="0.6"/>
-
-  <!-- Left: Profile Identity -->
-  <text class="sans" x="48" y="58" font-size="28" font-weight="800" fill="{text_primary}" letter-spacing="-0.5">Narayan Kumar Jha</text>
-  <text class="mono" x="48" y="86" font-size="12" fill="{accent_cyan}" letter-spacing="1">STUDENT ENGINEER // ACOUSTIC SIGNAL INTEL &amp; VERIFICATION</text>
-  <text class="mono" x="48" y="106" font-size="11" fill="{text_dim}">IIT Madras (BS Data Science) &#8226; B.P. Poddar Institute (CSE)</text>
-
-  <!-- Left Under-water: Code Snippet -->
-  <g transform="translate(48, 175)">
-    <rect width="360" height="96" fill="{sky_bg}" rx="4" stroke="{accent_violet}" stroke-width="1" opacity="0.9"/>
-    <text class="mono" x="16" y="24" font-size="11" fill="{accent_violet}">def resolve_seabed(signal, snr):</text>
-    <text class="mono" x="28" y="44" font-size="11" fill="{text_primary}">clean = acoustic_filter(signal, stages=14)</text>
-    <text class="mono" x="28" y="64" font-size="11" fill="{accent_cyan}">return verify_anomaly(clean, fail_closed=True)</text>
-  </g>
-
-  <!-- Right: Research Vessel (Pixel Art) -->
-  <g transform="translate(860, 115)">
-    <!-- Hull -->
-    <polygon points="0,35 120,35 110,15 20,15" fill="{boat_hull}"/>
-    <!-- Cabin -->
-    <rect x="35" y="0" width="45" height="15" fill="{text_primary}"/>
-    <!-- Windows -->
-    <rect x="42" y="4" width="8" height="6" fill="{accent_cyan}"/>
-    <rect x="56" y="4" width="8" height="6" fill="{accent_cyan}"/>
-    <!-- Mast & Radar -->
-    <line x1="70" y1="0" x2="70" y2="-18" stroke="{text_primary}" stroke-width="2"/>
-    <circle class="mast-light" cx="70" cy="-20" r="3" fill="{accent_gold}"/>
-  </g>
-
-  <!-- Underwater Sonar Array & Cross-Section -->
-  <g class="sweep-beam">
-    <polygon points="920,150 830,290 1010,290" fill="{sonar_cone}"/>
-  </g>
-
-  <!-- Sonar Pings -->
-  <circle class="ping-ring" cx="920" cy="220" r="10" fill="none" stroke="{accent_cyan}" stroke-width="1.5"/>
-  <circle class="ping-ring-2" cx="920" cy="220" r="10" fill="none" stroke="{accent_violet}" stroke-width="1.5"/>
-
-  <!-- Seabed Seabed Contact (Underwater Target) -->
-  <rect x="914" y="275" width="14" height="8" fill="{accent_gold}"/>
-  <line x1="921" y1="275" x2="921" y2="220" stroke="{accent_gold}" stroke-width="1" stroke-dasharray="2,3"/>
-  <text class="mono" x="934" y="282" font-size="9" fill="{accent_gold}">CONTACT #26057</text>
-
-  <!-- Top-Right Original NKJ Monogram Badge -->
-  <g transform="translate(1210, 24)">
-    <circle cx="16" cy="16" r="18" fill="{sky_bg}" stroke="{accent_cyan}" stroke-width="2"/>
-    <text class="mono" x="16" y="21" font-size="10" font-weight="800" fill="{accent_cyan}" text-anchor="middle">NKJ</text>
+  <g clip-path="url(#cityFrame-{mode})">
+    <rect width="1280" height="500" fill="{bg}"/>
+    <g>{"".join(ground_layer)}</g>
+    <g>{"".join(viaduct_xml)}</g>
+    <g>{"".join(city_layer)}</g>
+    <g>{"".join(labels_layer)}</g>
+    <g transform="translate(18, 16)">
+      <rect width="275" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
+      <circle cx="18" cy="16" r="4" fill="#10b981"/>
+      <text class="mono" x="30" y="20" font-size="11" font-weight="700" fill="{hud_text}">narayan-nkj</text>
+      <line x1="120" y1="8" x2="120" y2="24" stroke="{hud_border}" stroke-width="1"/>
+      <text class="mono" x="132" y="20" font-size="10.5" font-weight="600" fill="{hud_dim}">Repos (8)</text>
+      <line x1="200" y1="8" x2="200" y2="24" stroke="{hud_border}" stroke-width="1"/>
+      <text class="mono" x="210" y="20" font-size="10.5" font-weight="600" fill="{train_col}">2.5D City</text>
+    </g>
+    <g transform="translate(1224, 16)">
+      <rect width="38" height="32" rx="8" fill="{hud_bg}" stroke="{hud_border}" stroke-width="1"/>
+      <text class="mono" x="19" y="20" font-size="11" font-weight="800" fill="{train_col}" text-anchor="middle">NKJ</text>
+    </g>
   </g>
 </svg>"""
 
@@ -265,12 +411,12 @@ def build_banner_pixel_svg(mode="dark") -> str:
 
 def build_headline_pixel_svg(mode="dark") -> str:
     is_dark = (mode == "dark")
-    bg = "transparent"
     accent_cyan = "#67e8f9" if is_dark else "#0284c7"
     accent_blue = "#60a5fa" if is_dark else "#2563eb"
 
-    # Pixel letters for "NARAYAN HERE"
-    text_rects = render_pixel_text("NARAYAN HERE", 20, 20, pixel_size=5, color="url(#headGrad)")
+    # Centered upright pixel letters for "NARAYAN HERE"
+    # 12 chars * 6 cols * 5px = 360px -> start_x = (840 - 360) / 2 = 240
+    text_rects = render_pixel_text("NARAYAN HERE", 240, 22, pixel_size=5, color="url(#headGrad)")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 80" width="100%" height="80">
   <defs>
@@ -280,7 +426,7 @@ def build_headline_pixel_svg(mode="dark") -> str:
     </linearGradient>
     <style>
       @media (prefers-reduced-motion: reduce) {{
-        .typing-clip {{ animation: none !important; width: 840px !important; }}
+        .typing-clip {{ animation: none !important; width: 380px !important; }}
         .cursor {{ animation: none !important; }}
       }}
       .typing-clip {{
@@ -290,23 +436,23 @@ def build_headline_pixel_svg(mode="dark") -> str:
         animation: blink 0.8s steps(2, start) infinite;
       }}
       @keyframes typeReveal {{
-        0% {{ width: 0px; }}
-        70% {{ width: 440px; }}
-        100% {{ width: 440px; }}
+        0%, 40% {{ width: 380px; }}
+        50% {{ width: 0px; }}
+        85%, 100% {{ width: 380px; }}
       }}
       @keyframes blink {{
         to {{ visibility: hidden; }}
       }}
     </style>
     <clipPath id="typeClip">
-      <rect class="typing-clip" x="0" y="0" width="440" height="80"/>
+      <rect class="typing-clip" x="235" y="0" width="380" height="80"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#typeClip)">
     {text_rects}
   </g>
-  <rect class="cursor" x="425" y="20" width="6" height="35" fill="{accent_cyan}"/>
+  <rect class="cursor" x="606" y="22" width="6" height="35" fill="{accent_cyan}"/>
 </svg>"""
 
 # --- 3. ABOUT PIXEL ILLUSTRATION (280x280) ---
@@ -639,7 +785,7 @@ def build_contributors_card_svg(top_repos: list, mode="dark") -> str:
     accent_cyan = "#67e8f9" if is_dark else "#0284c7"
     bar_bg = "#1e293b" if is_dark else "#e2e8f0"
 
-    max_commits = max([c for name, c in top_repos] or [1])
+    max_commits = max([c for name, c in top_repos] + [1])
 
     rows_xml = ""
     for i, (name, commits) in enumerate(top_repos[:4]):
@@ -732,25 +878,28 @@ def build_quote_card_svg(mode="dark") -> str:
   <text class="mono" x="24" y="235" font-size="9" fill="{text_secondary}">Synchronized daily via quotes.json</text>
 </svg>"""
 
-# --- 10. CLOSING PIXEL-ART STRIP (1280x120) ---
+# --- 10. CLOSING ISOMETRIC SKYLINE STRIP (1280x120) ---
 
 def build_closing_strip_svg(mode="dark") -> str:
     is_dark = (mode == "dark")
-    bg = "#080b12" if is_dark else "#f0f4f8"
-    accent_cyan = "#67e8f9" if is_dark else "#0284c7"
-    accent_gold = "#fbbf24"
-    text_color = "#94a3b8" if is_dark else "#475569"
+    bg = "#080b12" if is_dark else "#e6ebf2"
+    skyline_back = "#101724" if is_dark else "#cbd5e1"
+    skyline_front = "#182233" if is_dark else "#94a3b8"
+    accent_cyan = "#38bdf8" if is_dark else "#2563eb"
+    accent_emerald = "#10b981" if is_dark else "#059669"
+    accent_pink = "#ec4899" if is_dark else "#db2777"
+    text_color = "#94a3b8" if is_dark else "#334155"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 120" width="100%" height="120">
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {{
-        .seabed-blip {{ animation: none !important; }}
+        .city-beacon {{ animation: none !important; }}
       }}
-      .seabed-blip {{
-        animation: blinkContact 2s steps(2, start) infinite;
+      .city-beacon {{
+        animation: blinkBeacon 2.2s steps(2, start) infinite;
       }}
-      @keyframes blinkContact {{
+      @keyframes blinkBeacon {{
         to {{ visibility: hidden; }}
       }}
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
@@ -759,18 +908,33 @@ def build_closing_strip_svg(mode="dark") -> str:
 
   <rect width="1280" height="120" fill="{bg}"/>
 
-  <!-- Seabed Contours -->
-  <polygon points="0,95 240,85 520,105 840,80 1100,100 1280,88 1280,120 0,120" fill="#0d131f" opacity="0.8"/>
-  <line x1="0" y1="85" x2="1280" y2="85" stroke="{accent_cyan}" stroke-width="1" stroke-dasharray="10,6" opacity="0.4"/>
+  <!-- Architectural Isometric Skyline Silhouette -->
+  <polygon points="0,120 0,88 45,76 90,88 90,120" fill="{skyline_back}"/>
+  <polygon points="110,120 110,72 155,60 200,72 200,120" fill="{skyline_front}"/>
+  <polygon points="220,120 220,92 270,82 320,92 320,120" fill="{skyline_back}"/>
+  <polygon points="360,120 360,64 395,52 430,64 430,120" fill="{skyline_front}"/>
+  <rect x="380" y="58" width="30" height="5" fill="{accent_cyan}"/>
 
-  <!-- Blinking Sonar Contact -->
-  <rect class="seabed-blip" x="640" y="80" width="12" height="6" fill="{accent_gold}"/>
-  <circle cx="646" cy="83" r="16" fill="none" stroke="{accent_gold}" stroke-width="1" opacity="0.5"/>
-  <text class="mono" x="668" y="86" font-size="10" fill="{accent_gold}">SIGNAL VERIFIED // SCAN TERMINATED</text>
+  <polygon points="850,120 850,68 885,56 920,68 920,120" fill="{skyline_front}"/>
+  <rect x="870" y="62" width="30" height="5" fill="{accent_emerald}"/>
+  <polygon points="945,120 945,86 995,74 1045,86 1045,120" fill="{skyline_back}"/>
+  <polygon points="1070,120 1070,62 1105,50 1140,62 1140,120" fill="{skyline_front}"/>
+  <rect x="1090" y="56" width="30" height="5" fill="{accent_pink}"/>
+  <polygon points="1165,120 1165,88 1220,76 1280,88 1280,120" fill="{skyline_back}"/>
+
+  <line x1="0" y1="118" x2="1280" y2="118" stroke="{accent_cyan}" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Beacons -->
+  <circle class="city-beacon" cx="395" cy="46" r="2.5" fill="{accent_cyan}"/>
+  <circle class="city-beacon" cx="885" cy="50" r="2.5" fill="{accent_emerald}"/>
+  <circle class="city-beacon" cx="1105" cy="44" r="2.5" fill="{accent_pink}"/>
 
   <!-- Tagline Quote -->
-  <text class="mono" x="640" y="35" font-size="11" fill="{text_color}" text-anchor="middle">
+  <text class="mono" x="640" y="34" font-size="11" fill="{text_color}" text-anchor="middle">
     "The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality."
+  </text>
+  <text class="mono" x="640" y="96" font-size="9.5" fill="{accent_cyan}" text-anchor="middle" letter-spacing="1.5">
+    NARAYAN-NKJ // GITHUB CITY ARCHITECTURE
   </text>
 </svg>"""
 
@@ -944,20 +1108,32 @@ def main():
 
     # 4. Top repos (public only)
     top_repos_list = []
+    repo_metrics = {}
     for r in repos:
         if not r.get("isPrivate", False):
             c = 0
             if r.get("defaultBranchRef") and r["defaultBranchRef"].get("target"):
                 c = r["defaultBranchRef"]["target"].get("history", {}).get("totalCount", 0)
             top_repos_list.append((r["name"], c))
+            repo_metrics[r["name"]] = {"commits": c}
     top_repos_list.sort(key=lambda x: x[1], reverse=True)
     if not top_repos_list:
         top_repos_list = [("SagaRSonaR", 277), ("SAGAR-SonarVision", 277), ("claimcheck-retail-media", 71), ("Taskflow", 57)]
+        repo_metrics = {
+            "SagaRSonaR": {"commits": 277},
+            "SIH26060": {"commits": 65},
+            "claimcheck-retail-media": {"commits": 71},
+            "phantomdeps": {"commits": 55},
+            "flow-shield-core": {"commits": 52},
+            "Taskflow": {"commits": 57},
+            "Narayan.nkj": {"commits": 42},
+            "phoenix-protocol": {"commits": 38},
+        }
 
     # Generate SVGs
     assets_map = {
-        "pixel-banner-dark.svg": build_banner_pixel_svg("dark"),
-        "pixel-banner-light.svg": build_banner_pixel_svg("light"),
+        "city-banner-dark.svg": build_city_banner_svg(repo_metrics, "dark"),
+        "city-banner-light.svg": build_city_banner_svg(repo_metrics, "light"),
         "pixel-headline-dark.svg": build_headline_pixel_svg("dark"),
         "pixel-headline-light.svg": build_headline_pixel_svg("light"),
         "pixel-about-dark.svg": build_about_illustration_svg("dark"),
@@ -979,17 +1155,23 @@ def main():
     }
 
     # Validation
+    total_kb = 0.0
     for name, content in assets_map.items():
         if not validate_svg(content, name):
             print(f"[FATAL] SVG validation failed for {name}")
             sys.exit(1)
         kb = len(content.encode()) / 1024.0
+        total_kb += kb
         if kb > 150:
             print(f"[FATAL] {name} exceeds 150 KB ({kb:.1f} KB)")
             sys.exit(1)
 
+    if total_kb > 1024:
+        print(f"[FATAL] Total assets size exceeds 1 MB ({total_kb:.1f} KB)")
+        sys.exit(1)
+
     if args.dry_run:
-        print("[INFO] --dry-run: All SVGs generated and validated successfully.")
+        print(f"[INFO] --dry-run: All SVGs generated and validated successfully ({total_kb:.1f} KB total).")
         sys.exit(0)
 
     os.makedirs(ASSETS_DIR, exist_ok=True)
@@ -998,7 +1180,25 @@ def main():
             f.write(content)
         print(f"[OK] Wrote assets/{name}")
 
-    print("[SUCCESS] All pixel-art profile assets compiled.")
+    # Update cache-busting ?v=<hash> tokens on referenced SVG URLs in README.md
+    if os.path.exists(README_PATH):
+        import re
+        with open(README_PATH, "r", encoding="utf-8") as f:
+            readme_text = f.read()
+        updated_readme = readme_text
+        for name, content in assets_map.items():
+            chash = compute_content_hash(content)
+            updated_readme = re.sub(
+                rf"assets/{re.escape(name)}(\?v=[a-f0-9]+)?",
+                f"assets/{name}?v={chash}",
+                updated_readme,
+            )
+        if updated_readme != readme_text:
+            with open(README_PATH, "w", encoding="utf-8") as f:
+                f.write(updated_readme)
+            print("[OK] Updated README.md cache-busting hashes.")
+
+    print("[SUCCESS] All profile assets compiled.")
 
 if __name__ == "__main__":
     main()

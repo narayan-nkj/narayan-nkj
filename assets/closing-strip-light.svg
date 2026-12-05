@@ -2,31 +2,46 @@
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .seabed-blip { animation: none !important; }
+        .city-beacon { animation: none !important; }
       }
-      .seabed-blip {
-        animation: blinkContact 2s steps(2, start) infinite;
+      .city-beacon {
+        animation: blinkBeacon 2.2s steps(2, start) infinite;
       }
-      @keyframes blinkContact {
+      @keyframes blinkBeacon {
         to { visibility: hidden; }
       }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     </style>
   </defs>
 
-  <rect width="1280" height="120" fill="#f0f4f8"/>
+  <rect width="1280" height="120" fill="#e6ebf2"/>
 
-  <!-- Seabed Contours -->
-  <polygon points="0,95 240,85 520,105 840,80 1100,100 1280,88 1280,120 0,120" fill="#0d131f" opacity="0.8"/>
-  <line x1="0" y1="85" x2="1280" y2="85" stroke="#0284c7" stroke-width="1" stroke-dasharray="10,6" opacity="0.4"/>
+  <!-- Architectural Isometric Skyline Silhouette -->
+  <polygon points="0,120 0,88 45,76 90,88 90,120" fill="#cbd5e1"/>
+  <polygon points="110,120 110,72 155,60 200,72 200,120" fill="#94a3b8"/>
+  <polygon points="220,120 220,92 270,82 320,92 320,120" fill="#cbd5e1"/>
+  <polygon points="360,120 360,64 395,52 430,64 430,120" fill="#94a3b8"/>
+  <rect x="380" y="58" width="30" height="5" fill="#2563eb"/>
 
-  <!-- Blinking Sonar Contact -->
-  <rect class="seabed-blip" x="640" y="80" width="12" height="6" fill="#fbbf24"/>
-  <circle cx="646" cy="83" r="16" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0.5"/>
-  <text class="mono" x="668" y="86" font-size="10" fill="#fbbf24">SIGNAL VERIFIED // SCAN TERMINATED</text>
+  <polygon points="850,120 850,68 885,56 920,68 920,120" fill="#94a3b8"/>
+  <rect x="870" y="62" width="30" height="5" fill="#059669"/>
+  <polygon points="945,120 945,86 995,74 1045,86 1045,120" fill="#cbd5e1"/>
+  <polygon points="1070,120 1070,62 1105,50 1140,62 1140,120" fill="#94a3b8"/>
+  <rect x="1090" y="56" width="30" height="5" fill="#db2777"/>
+  <polygon points="1165,120 1165,88 1220,76 1280,88 1280,120" fill="#cbd5e1"/>
+
+  <line x1="0" y1="118" x2="1280" y2="118" stroke="#2563eb" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Beacons -->
+  <circle class="city-beacon" cx="395" cy="46" r="2.5" fill="#2563eb"/>
+  <circle class="city-beacon" cx="885" cy="50" r="2.5" fill="#059669"/>
+  <circle class="city-beacon" cx="1105" cy="44" r="2.5" fill="#db2777"/>
 
   <!-- Tagline Quote -->
-  <text class="mono" x="640" y="35" font-size="11" fill="#475569" text-anchor="middle">
+  <text class="mono" x="640" y="34" font-size="11" fill="#334155" text-anchor="middle">
     "The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality."
+  </text>
+  <text class="mono" x="640" y="96" font-size="9.5" fill="#2563eb" text-anchor="middle" letter-spacing="1.5">
+    NARAYAN-NKJ // GITHUB CITY ARCHITECTURE
   </text>
 </svg>

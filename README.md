@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-banner-dark.svg">
-  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-banner-light.svg" alt="Pixel Art Coastal Research Vessel & Underwater Sonar Scene" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/city-banner-dark.svg?v=6c165559">
+  <img src="https://raw.githubusercontent.com/narayanjha/narayan-nkj/main/assets/city-banner-light.svg?v=c36d306a" alt="Isometric GitHub Repository City of narayan-nkj" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-dark.svg">
-  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-light.svg" alt="Narayan here" width="60%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-dark.svg?v=d452edd2">
+  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-headline-light.svg?v=dd1c9e58" alt="Narayan here" width="60%">
 </picture>
 
 ---
@@ -38,8 +38,8 @@
     </td>
     <td width="35%" align="center" valign="middle">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-about-dark.svg">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-about-light.svg" alt="Pixel Art Developer at Desk with Sonar Screen" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-about-dark.svg?v=f5b71bfa">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-about-light.svg?v=6134125b" alt="Pixel Art Developer at Desk with Sonar Screen" width="100%">
       </picture>
     </td>
   </tr>
@@ -61,8 +61,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-dark.svg">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-light.svg" alt="Languages and Developer Tools Tile Grid" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-dark.svg?v=d61827bc">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/pixel-tiles-light.svg?v=999fe332" alt="Languages and Developer Tools Tile Grid" width="100%">
   </picture>
 </div>
 
@@ -74,14 +74,14 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg" alt="GitHub Metrics with Activity Grade Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-dark.svg?v=6375d21b">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/stats-card-light.svg?v=5060fb23" alt="GitHub Metrics with Activity Grade Ring" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg" alt="Contribution Streak with Flame Ring" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-dark.svg?v=4472040d">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/streak-card-light.svg?v=fe768d5a" alt="Contribution Streak with Flame Ring" width="100%">
       </picture>
     </td>
   </tr>
@@ -89,8 +89,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg">
-    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg" alt="Most Used Languages Bar Chart" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-dark.svg?v=8d35cdf5">
+    <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/languages-card-light.svg?v=87a70178" alt="Most Used Languages Bar Chart" width="100%">
   </picture>
 </div>
 
@@ -113,15 +113,15 @@
     <td width="50%" align="center" valign="top">
       <h3>🏆 Top Contributed Repo</h3>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg" alt="Top Contributed Repositories" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-dark.svg?v=5eb8e436">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/contributors-card-light.svg?v=1cf327c9" alt="Top Contributed Repositories" width="100%">
       </picture>
     </td>
     <td width="50%" align="center" valign="top">
       <h3>💬 Quote of the Day</h3>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/quote-card-dark.svg">
-        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/quote-card-light.svg" alt="Quote of the Day Card" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/quote-card-dark.svg?v=78634f38">
+        <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/quote-card-light.svg?v=2ba2f258" alt="Quote of the Day Card" width="100%">
       </picture>
     </td>
   </tr>
@@ -142,8 +142,8 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-dark.svg">
-  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-light.svg" alt="Seabed Sonar Pixel Art Strip" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-dark.svg?v=4fa22502">
+  <img src="https://raw.githubusercontent.com/narayan-nkj/narayan-nkj/main/assets/closing-strip-light.svg?v=1bf348c1" alt="Seabed Sonar Pixel Art Strip" width="100%">
 </picture>
 
 </div>
