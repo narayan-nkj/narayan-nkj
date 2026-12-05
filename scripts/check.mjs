@@ -92,8 +92,9 @@ for (const svgName of builtFiles) {
     fail(`assets/${svgName} is ${bytes} bytes (> ${tokens.budgets.maxSvgBytes} byte budget)`);
   }
 
-  // 4) Palette lint
-  const hexMatches = content.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+  // 4) Palette lint (strip text element contents so labels like "#26057" aren't flagged as hexes)
+  const attrAndStyleContent = content.replace(/<text\b[^>]*>[^<]*<\/text>/g, '');
+  const hexMatches = attrAndStyleContent.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
   for (const hex of hexMatches) {
     const upper = hex.toUpperCase();
     const norm6 = upper.length === 4

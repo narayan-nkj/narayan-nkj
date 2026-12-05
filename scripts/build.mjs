@@ -8,6 +8,8 @@ import { buildHeaderSvgs } from './lib/headers.mjs';
 import { buildBriefingSvg } from './lib/briefing.mjs';
 import { buildPlatesSvg } from './lib/plates.mjs';
 import { buildLoadoutSvg } from './lib/loadout.mjs';
+import { buildMissionSvgs } from './lib/missions.mjs';
+import { buildButtonSvgs } from './lib/buttons.mjs';
 
 const tokens = loadTokens();
 const config = loadConfig();
@@ -28,6 +30,8 @@ const results = [
   buildBriefingSvg(tokens, config),
   buildPlatesSvg(tokens, config, profileData),
   buildLoadoutSvg(tokens),
+  ...buildMissionSvgs(tokens, config),
+  ...buildButtonSvgs(tokens),
 ];
 
 const builtSvgs = [];
