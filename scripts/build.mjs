@@ -10,6 +10,8 @@ import { buildPlatesSvg } from './lib/plates.mjs';
 import { buildLoadoutSvg } from './lib/loadout.mjs';
 import { buildMissionSvgs } from './lib/missions.mjs';
 import { buildButtonSvgs } from './lib/buttons.mjs';
+import { buildActivityGridSvg, buildLanguagesSvg, buildLogSvg } from './lib/telemetry.mjs';
+import { buildCommsSvg, buildFooterSvg } from './lib/comms.mjs';
 
 const tokens = loadTokens();
 const config = loadConfig();
@@ -32,6 +34,11 @@ const results = [
   buildLoadoutSvg(tokens),
   ...buildMissionSvgs(tokens, config),
   ...buildButtonSvgs(tokens),
+  buildActivityGridSvg(tokens, profileData),
+  buildLanguagesSvg(tokens, profileData),
+  buildLogSvg(tokens, profileData),
+  buildCommsSvg(tokens, config),
+  buildFooterSvg(tokens, config, profileData),
 ];
 
 const builtSvgs = [];
