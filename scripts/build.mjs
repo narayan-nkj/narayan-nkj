@@ -171,7 +171,6 @@ const langAlt = (profileData.languages || [])
   .join(', ');
 
 const renderedReadme = tpl
-  .replace('{{HERO_LINK}}', commsCfg.portfolio || 'https://narayan-nkj.vercel.app')
   .replace('{{TICKER_ALT}}', `Last sync ${profileData.lastSyncDate}, ${commitsStr} commits in 12 months, ${reposStr} public repos, IIT Madras, BPPIMT, India IST`)
   .replace('{{PLATES_ALT}}', `${commitsStr} commits past 12 months, ${reposStr} non-fork public repos, 14 S.A.G.A.R. sonar stages, 77K+ ClaimCheck ops/sec`)
   .replace('{{MISSIONS_BLOCK}}', missionsBlock)

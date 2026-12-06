@@ -190,9 +190,13 @@ if (!skipReadme) {
     }
   }
 
-  // Every <img> has non-empty alt and relative asset src
+  // Every <img> has non-empty alt, relative asset src, and an enclosing <a href="..."> so GitHub does not auto-link to raw SVGs
   const imgs = [...readme.matchAll(/<img\b[^>]*>/gi)];
   if (imgs.length === 0) fail('README.md contains no <img> elements.');
+  const wrappedImgs = [...readme.matchAll(/<a\b[^>]*href="[^"]+"[^>]*>\s*<img\b[^>]*>\s*<\/a>/gi)];
+  if (wrappedImgs.length !== imgs.length) {
+    fail(`README.md has ${imgs.length - wrappedImgs.length} unwrapped <img> element(s); wrap all non-link images in <a href="#_"> to prevent GitHub asset auto-linking.`);
+  }
   for (const [tag] of imgs) {
     const altMatch = tag.match(/\balt="([^"]*)"/i);
     if (!altMatch || !altMatch[1].trim()) {
