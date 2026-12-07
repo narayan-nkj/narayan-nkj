@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-07 · 1,731 COMMITS / 12 MO · 10 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-07 · 1,726 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -426,9 +426,9 @@
         "h": 56
       },
       "box": {
-        "x": 71.88000000000011,
+        "x": 77.82000000000016,
         "y": 19.06,
-        "w": 1056.2399999999998,
+        "w": 1044.3599999999997,
         "h": 17.82
       }
     },
@@ -917,7 +917,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "1,731",
+      "text": "1,726",
       "fontKey": "displayBlack",
       "fontSize": 78,
       "kind": "outlined",
@@ -930,10 +930,10 @@
         "h": 192
       },
       "box": {
-        "x": 116.148,
-        "y": 83.6,
-        "w": 145.704,
-        "h": 73.476
+        "x": 107.9385,
+        "y": 82.82,
+        "w": 162.123,
+        "h": 74.256
       }
     },
     {
@@ -980,7 +980,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "10",
+      "text": "9",
       "fontKey": "displayBlack",
       "fontSize": 104,
       "kind": "outlined",
@@ -993,9 +993,9 @@
         "h": 192
       },
       "box": {
-        "x": 421.348,
+        "x": 437.052,
         "y": 61.75999999999999,
-        "w": 83.304,
+        "w": 51.896,
         "h": 85.28000000000002
       }
     },
@@ -3997,7 +3997,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "1,731",
+      "text": "1,726",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4010,10 +4010,10 @@
         "h": 306
       },
       "box": {
-        "x": 651.4879999999999,
-        "y": 26.799999999999997,
-        "w": 63.51200000000001,
-        "h": 32.028000000000006
+        "x": 644.331,
+        "y": 26.459999999999997,
+        "w": 70.669,
+        "h": 32.368
       },
       "paddingOverride": 8
     },
@@ -4547,7 +4547,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "46.8%",
+      "text": "48.2%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4591,7 +4591,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "23.7%",
+      "text": "22.8%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4635,7 +4635,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "14.3%",
+      "text": "14.6%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4679,7 +4679,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "8.6%",
+      "text": "8.8%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4723,7 +4723,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "5.2%",
+      "text": "4.9%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4767,7 +4767,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "1.3%",
+      "text": "0.7%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4781,9 +4781,9 @@
       },
       "box": {
         "x": 970,
-        "y": 122.24,
+        "y": 122.16,
         "w": 40.32,
-        "h": 11.92
+        "h": 12
       },
       "paddingOverride": 6
     },
@@ -5141,7 +5141,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-07 12:02 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-07 14:36 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
