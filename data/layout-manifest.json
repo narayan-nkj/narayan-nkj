@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-08 · 1,727 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-09 · 1,727 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -4041,7 +4041,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "3D",
+      "text": "0D",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4054,10 +4054,10 @@
         "h": 306
       },
       "box": {
-        "x": 865.354,
-        "y": 26.799999999999997,
-        "w": 34.646,
-        "h": 27.540000000000003
+        "x": 865.252,
+        "y": 26.459999999999997,
+        "w": 34.748000000000005,
+        "h": 27.880000000000003
       },
       "paddingOverride": 8
     },
@@ -5185,7 +5185,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-08 01:52 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-09 00:02 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",

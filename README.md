@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/ticker.svg" alt="Live telemetry ticker: Last sync 2026-12-08, 1,727 commits in 12 months, 9 public repos, IIT Madras, BPPIMT, India IST" width="100%"></a>
+  <a href="#_"><img src="./assets/ticker.svg" alt="Live telemetry ticker: Last sync 2026-12-09, 1,727 commits in 12 months, 9 public repos, IIT Madras, BPPIMT, India IST" width="100%"></a>
 </p>
 
 <p align="center">
@@ -108,7 +108,7 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/activity-grid.svg" alt="53-week GitHub contribution matrix: 1,727 contributions, current streak 3 days, longest streak 11 days" width="100%"></a>
+  <a href="#_"><img src="./assets/activity-grid.svg" alt="53-week GitHub contribution matrix: 1,727 contributions, current streak 0 days, longest streak 11 days" width="100%"></a>
 </p>
 
 <p align="center">
@@ -135,5 +135,5 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-08 01:52 UTC." width="100%"></a>
+  <a href="#_"><img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-09 00:02 UTC." width="100%"></a>
 </p>
