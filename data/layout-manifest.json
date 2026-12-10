@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-09 · 1,727 COMMITS / 12 MO · 9 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-10 · 1,730 COMMITS / 12 MO · 10 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -426,9 +426,9 @@
         "h": 56
       },
       "box": {
-        "x": 77.82000000000016,
+        "x": 71.88000000000011,
         "y": 19.06,
-        "w": 1044.3599999999997,
+        "w": 1056.2399999999998,
         "h": 17.82
       }
     },
@@ -917,7 +917,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "1,727",
+      "text": "1,730",
       "fontKey": "displayBlack",
       "fontSize": 78,
       "kind": "outlined",
@@ -930,9 +930,9 @@
         "h": 192
       },
       "box": {
-        "x": 108.465,
+        "x": 107.061,
         "y": 82.82,
-        "w": 161.07,
+        "w": 163.878,
         "h": 74.256
       }
     },
@@ -980,7 +980,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "9",
+      "text": "10",
       "fontKey": "displayBlack",
       "fontSize": 104,
       "kind": "outlined",
@@ -993,9 +993,9 @@
         "h": 192
       },
       "box": {
-        "x": 437.052,
+        "x": 421.348,
         "y": 61.75999999999999,
-        "w": 51.896,
+        "w": 83.304,
         "h": 85.28000000000002
       }
     },
@@ -3997,7 +3997,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "1,727",
+      "text": "1,730",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4010,9 +4010,9 @@
         "h": 306
       },
       "box": {
-        "x": 644.79,
+        "x": 643.566,
         "y": 26.459999999999997,
-        "w": 70.21000000000001,
+        "w": 71.434,
         "h": 32.368
       },
       "paddingOverride": 8
@@ -4041,7 +4041,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "0D",
+      "text": "2D",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4054,10 +4054,10 @@
         "h": 306
       },
       "box": {
-        "x": 865.252,
+        "x": 865.83,
         "y": 26.459999999999997,
-        "w": 34.748000000000005,
-        "h": 27.880000000000003
+        "w": 34.17,
+        "h": 27.540000000000003
       },
       "paddingOverride": 8
     },
@@ -4547,7 +4547,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "48.2%",
+      "text": "44.4%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4561,9 +4561,9 @@
       },
       "box": {
         "x": 90,
-        "y": 122.16,
+        "y": 122.24,
         "w": 50.56,
-        "h": 12
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -4591,7 +4591,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "22.8%",
+      "text": "28.3%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4635,7 +4635,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "14.6%",
+      "text": "13.4%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4679,7 +4679,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "8.8%",
+      "text": "8.1%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4723,7 +4723,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "4.9%",
+      "text": "5.1%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4737,9 +4737,9 @@
       },
       "box": {
         "x": 794,
-        "y": 122.16,
+        "y": 122.24,
         "w": 40.32,
-        "h": 12
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -4767,7 +4767,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "0.7%",
+      "text": "0.6%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -5185,7 +5185,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-09 00:02 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-10 01:43 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
