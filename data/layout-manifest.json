@@ -5075,50 +5075,6 @@
     },
     {
       "file": "log.svg",
-      "text": "> 2026-12-05  PUSH     narayan-nkj  ",
-      "fontKey": "monoMedium",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 72,
-        "y": 233.978,
-        "w": 401.40000000000026,
-        "h": 17.262
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "pushed to main",
-      "fontKey": "monoRegular",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#ECE8E1",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 479.40000000000026,
-        "y": 234.014,
-        "w": 155.88,
-        "h": 17.226000000000003
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
       "text": "> _",
       "fontKey": "monoBold",
       "fontSize": 18,
@@ -5133,7 +5089,7 @@
       },
       "box": {
         "x": 72,
-        "y": 255.146,
+        "y": 243.146,
         "w": 33.839999999999996,
         "h": 13.338000000000001
       },
@@ -5229,7 +5185,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-12 01:52 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-12 16:49 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
