@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/ticker.svg" alt="Live telemetry ticker: Last sync 2026-12-13, 1,741 commits in 12 months, 11 public repos, IIT Madras, BPPIMT, India IST" width="100%"></a>
+  <a href="#_"><img src="./assets/ticker.svg" alt="Live telemetry ticker: Last sync 2026-12-13, 1,749 commits in 12 months, 11 public repos, IIT Madras, BPPIMT, India IST" width="100%"></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/plates.svg" alt="Key engineering metrics: 1,741 commits past 12 months, 11 non-fork public repos, 14 S.A.G.A.R. sonar stages, 77K+ ClaimCheck ops/sec" width="100%"></a>
+  <a href="#_"><img src="./assets/plates.svg" alt="Key engineering metrics: 1,749 commits past 12 months, 11 non-fork public repos, 14 S.A.G.A.R. sonar stages, 77K+ ClaimCheck ops/sec" width="100%"></a>
 </p>
 
 <p align="center">
@@ -108,11 +108,11 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/activity-grid.svg" alt="53-week GitHub contribution matrix: 1,741 contributions, current streak 2 days, longest streak 11 days" width="100%"></a>
+  <a href="#_"><img src="./assets/activity-grid.svg" alt="53-week GitHub contribution matrix: 1,749 contributions, current streak 2 days, longest streak 11 days" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/languages.svg" alt="Language distribution across public non-fork repositories: Python 41.4%, TypeScript 29.4%, JavaScript 12.7%, HTML 11.1%, CSS 4.8%, OTHER 0.6%" width="100%"></a>
+  <a href="#_"><img src="./assets/languages.svg" alt="Language distribution across public non-fork repositories: Python 40.9%, TypeScript 29.1%, JavaScript 12.6%, HTML 12%, CSS 4.7%, OTHER 0.6%" width="100%"></a>
 </p>
 
 <p align="center">
@@ -135,5 +135,5 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-13 06:50 UTC." width="100%"></a>
+  <a href="#_"><img src="./assets/footer.svg" alt="The craft of engineering lies in turning mathematical beauty into dependable, unyielding reality. Last sync 2026-12-13 22:45 UTC." width="100%"></a>
 </p>

@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-13 · 1,741 COMMITS / 12 MO · 11 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-13 · 1,749 COMMITS / 12 MO · 11 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -917,7 +917,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "1,741",
+      "text": "1,749",
       "fontKey": "displayBlack",
       "fontSize": 78,
       "kind": "outlined",
@@ -930,10 +930,10 @@
         "h": 192
       },
       "box": {
-        "x": 118.293,
-        "y": 83.6,
-        "w": 141.414,
-        "h": 73.476
+        "x": 109.518,
+        "y": 82.82,
+        "w": 158.964,
+        "h": 74.256
       }
     },
     {
@@ -3997,7 +3997,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "1,741",
+      "text": "1,749",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4010,10 +4010,10 @@
         "h": 306
       },
       "box": {
-        "x": 653.358,
-        "y": 26.799999999999997,
-        "w": 61.64200000000001,
-        "h": 32.028000000000006
+        "x": 645.708,
+        "y": 26.459999999999997,
+        "w": 69.292,
+        "h": 32.368
       },
       "paddingOverride": 8
     },
@@ -4525,7 +4525,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "41.4%",
+      "text": "40.9%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4539,9 +4539,9 @@
       },
       "box": {
         "x": 90,
-        "y": 122.24,
+        "y": 122.16,
         "w": 50.56,
-        "h": 11.92
+        "h": 12
       },
       "paddingOverride": 6
     },
@@ -4569,7 +4569,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "29.4%",
+      "text": "29.1%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4613,7 +4613,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "12.7%",
+      "text": "12.6%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4657,7 +4657,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "11.1%",
+      "text": "12.0%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4671,9 +4671,9 @@
       },
       "box": {
         "x": 618,
-        "y": 122.24,
+        "y": 122.16,
         "w": 50.56,
-        "h": 11.92
+        "h": 12
       },
       "paddingOverride": 6
     },
@@ -4701,7 +4701,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "4.8%",
+      "text": "4.7%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4715,9 +4715,9 @@
       },
       "box": {
         "x": 794,
-        "y": 122.16,
+        "y": 122.24,
         "w": 40.32,
-        "h": 12
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -5009,50 +5009,6 @@
     },
     {
       "file": "log.svg",
-      "text": "> 2026-12-06  PUSH     narayan-nkj  ",
-      "fontKey": "monoMedium",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 72,
-        "y": 203.978,
-        "w": 401.40000000000026,
-        "h": 17.262
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "pushed to main",
-      "fontKey": "monoRegular",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#ECE8E1",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 479.40000000000026,
-        "y": 204.014,
-        "w": 155.88,
-        "h": 17.226000000000003
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
       "text": "> _",
       "fontKey": "monoBold",
       "fontSize": 18,
@@ -5067,7 +5023,7 @@
       },
       "box": {
         "x": 72,
-        "y": 243.146,
+        "y": 213.146,
         "w": 33.839999999999996,
         "h": 13.338000000000001
       },
@@ -5163,7 +5119,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-13 06:50 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-13 22:45 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
