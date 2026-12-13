@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-12 · 1,735 COMMITS / 12 MO · 10 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-13 · 1,741 COMMITS / 12 MO · 11 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -917,7 +917,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "1,735",
+      "text": "1,741",
       "fontKey": "displayBlack",
       "fontSize": 78,
       "kind": "outlined",
@@ -930,9 +930,9 @@
         "h": 192
       },
       "box": {
-        "x": 106.749,
+        "x": 118.293,
         "y": 83.6,
-        "w": 164.502,
+        "w": 141.414,
         "h": 73.476
       }
     },
@@ -980,7 +980,7 @@
     },
     {
       "file": "plates.svg",
-      "text": "10",
+      "text": "11",
       "fontKey": "displayBlack",
       "fontSize": 104,
       "kind": "outlined",
@@ -993,10 +993,10 @@
         "h": 192
       },
       "box": {
-        "x": 421.348,
-        "y": 61.75999999999999,
-        "w": 83.304,
-        "h": 85.28000000000002
+        "x": 433.464,
+        "y": 62.8,
+        "w": 59.072,
+        "h": 83.2
       }
     },
     {
@@ -3997,7 +3997,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "1,735",
+      "text": "1,741",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4010,9 +4010,9 @@
         "h": 306
       },
       "box": {
-        "x": 643.294,
+        "x": 653.358,
         "y": 26.799999999999997,
-        "w": 71.706,
+        "w": 61.64200000000001,
         "h": 32.028000000000006
       },
       "paddingOverride": 8
@@ -4041,7 +4041,7 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "0D",
+      "text": "2D",
       "fontKey": "displayBlack",
       "fontSize": 34,
       "kind": "outlined",
@@ -4054,10 +4054,10 @@
         "h": 306
       },
       "box": {
-        "x": 865.252,
+        "x": 865.83,
         "y": 26.459999999999997,
-        "w": 34.748000000000005,
-        "h": 27.880000000000003
+        "w": 34.17,
+        "h": 27.540000000000003
       },
       "paddingOverride": 8
     },
@@ -4151,28 +4151,6 @@
     },
     {
       "file": "activity-grid.svg",
-      "text": "JAN",
-      "fontKey": "monoRegular",
-      "fontSize": 16,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#0F1923",
-      "container": {
-        "x": 40,
-        "y": 12,
-        "w": 1120,
-        "h": 306
-      },
-      "box": {
-        "x": 197,
-        "y": 104.32,
-        "w": 30.72,
-        "h": 11.84
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "activity-grid.svg",
       "text": "FEB",
       "fontKey": "monoRegular",
       "fontSize": 16,
@@ -4186,7 +4164,7 @@
         "h": 306
       },
       "box": {
-        "x": 269,
+        "x": 251,
         "y": 104.32,
         "w": 30.72,
         "h": 11.68
@@ -4208,7 +4186,7 @@
         "h": 306
       },
       "box": {
-        "x": 341,
+        "x": 323,
         "y": 104.32,
         "w": 30.72,
         "h": 11.68
@@ -4230,7 +4208,7 @@
         "h": 306
       },
       "box": {
-        "x": 431,
+        "x": 413,
         "y": 104.32,
         "w": 30.72,
         "h": 11.68
@@ -4252,7 +4230,7 @@
         "h": 306
       },
       "box": {
-        "x": 503,
+        "x": 485,
         "y": 104.32,
         "w": 30.72,
         "h": 11.68
@@ -4274,7 +4252,7 @@
         "h": 306
       },
       "box": {
-        "x": 593,
+        "x": 575,
         "y": 104.32,
         "w": 30.72,
         "h": 11.84
@@ -4296,7 +4274,7 @@
         "h": 306
       },
       "box": {
-        "x": 665,
+        "x": 647,
         "y": 104.32,
         "w": 30.72,
         "h": 11.84
@@ -4318,7 +4296,7 @@
         "h": 306
       },
       "box": {
-        "x": 737,
+        "x": 719,
         "y": 104.16,
         "w": 30.72,
         "h": 12
@@ -4340,7 +4318,7 @@
         "h": 306
       },
       "box": {
-        "x": 827,
+        "x": 809,
         "y": 104.16,
         "w": 30.72,
         "h": 12
@@ -4362,7 +4340,7 @@
         "h": 306
       },
       "box": {
-        "x": 899,
+        "x": 881,
         "y": 104.16,
         "w": 30.72,
         "h": 12
@@ -4384,7 +4362,7 @@
         "h": 306
       },
       "box": {
-        "x": 971,
+        "x": 953,
         "y": 104.16,
         "w": 30.72,
         "h": 12
@@ -4547,7 +4525,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "42.9%",
+      "text": "41.4%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4561,9 +4539,9 @@
       },
       "box": {
         "x": 90,
-        "y": 122.16,
+        "y": 122.24,
         "w": 50.56,
-        "h": 12
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -4591,7 +4569,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "30.5%",
+      "text": "29.4%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4635,7 +4613,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "13.2%",
+      "text": "12.7%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4679,7 +4657,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "7.9%",
+      "text": "11.1%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -4693,9 +4671,9 @@
       },
       "box": {
         "x": 618,
-        "y": 122.16,
-        "w": 40.32,
-        "h": 12
+        "y": 122.24,
+        "w": 50.56,
+        "h": 11.92
       },
       "paddingOverride": 6
     },
@@ -4723,7 +4701,7 @@
     },
     {
       "file": "languages.svg",
-      "text": "5.0%",
+      "text": "4.8%",
       "fontKey": "monoBold",
       "fontSize": 16,
       "kind": "live-text",
@@ -5185,7 +5163,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-12 16:49 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-13 06:50 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
