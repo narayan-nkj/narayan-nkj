@@ -413,7 +413,7 @@
     },
     {
       "file": "ticker.svg",
-      "text": "LAST SYNC 2026-12-13 · 1,749 COMMITS / 12 MO · 11 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
+      "text": "LAST SYNC 2026-12-14 · 1,749 COMMITS / 12 MO · 11 REPOS · IIT MADRAS · BPPIMT · INDIA IST",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -4833,7 +4833,7 @@
     },
     {
       "file": "log.svg",
-      "text": "> 2026-12-10  PUSH     Dwarka  ",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
       "fontKey": "monoMedium",
       "fontSize": 18,
       "kind": "live-text",
@@ -4847,140 +4847,8 @@
       },
       "box": {
         "x": 72,
-        "y": 84.67999999999999,
-        "w": 345.60000000000014,
-        "h": 13.500000000000002
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "pushed to main",
-      "fontKey": "monoRegular",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#ECE8E1",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 423.60000000000014,
-        "y": 84.014,
-        "w": 155.88,
-        "h": 17.226000000000003
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "> 2026-12-10  PUSH     Dwarka  ",
-      "fontKey": "monoMedium",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 72,
-        "y": 114.67999999999999,
-        "w": 345.60000000000014,
-        "h": 13.500000000000002
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "pushed to main",
-      "fontKey": "monoRegular",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#ECE8E1",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 423.60000000000014,
-        "y": 114.014,
-        "w": 155.88,
-        "h": 17.226000000000003
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "> 2026-12-09  PUSH     Dwarka  ",
-      "fontKey": "monoMedium",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 72,
-        "y": 144.68,
-        "w": 345.60000000000014,
-        "h": 13.500000000000002
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "pushed to main",
-      "fontKey": "monoRegular",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#ECE8E1",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 423.60000000000014,
-        "y": 144.014,
-        "w": 155.88,
-        "h": 17.226000000000003
-      },
-      "paddingOverride": 8
-    },
-    {
-      "file": "log.svg",
-      "text": "> 2026-12-07  PUSH     narayan-nkj  ",
-      "fontKey": "monoMedium",
-      "fontSize": 18,
-      "kind": "live-text",
-      "fg": "#8B97A6",
-      "bg": "#151F2B",
-      "container": {
-        "x": 40,
-        "y": 10,
-        "w": 1120,
-        "h": 280
-      },
-      "box": {
-        "x": 72,
-        "y": 173.978,
-        "w": 401.40000000000026,
+        "y": 83.978,
+        "w": 367.9200000000002,
         "h": 17.262
       },
       "paddingOverride": 8
@@ -5000,8 +4868,228 @@
         "h": 280
       },
       "box": {
-        "x": 479.40000000000026,
+        "x": 445.9200000000002,
+        "y": 84.014,
+        "w": 155.88,
+        "h": 17.226000000000003
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 72,
+        "y": 113.978,
+        "w": 367.9200000000002,
+        "h": 17.262
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "pushed to main",
+      "fontKey": "monoRegular",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 445.9200000000002,
+        "y": 114.014,
+        "w": 155.88,
+        "h": 17.226000000000003
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 72,
+        "y": 143.978,
+        "w": 367.9200000000002,
+        "h": 17.262
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "pushed to main",
+      "fontKey": "monoRegular",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 445.9200000000002,
+        "y": 144.014,
+        "w": 155.88,
+        "h": 17.226000000000003
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 72,
+        "y": 173.978,
+        "w": 367.9200000000002,
+        "h": 17.262
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "pushed to main",
+      "fontKey": "monoRegular",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 445.9200000000002,
         "y": 174.014,
+        "w": 155.88,
+        "h": 17.226000000000003
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 72,
+        "y": 203.978,
+        "w": 367.9200000000002,
+        "h": 17.262
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "pushed to main",
+      "fontKey": "monoRegular",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 445.9200000000002,
+        "y": 204.014,
+        "w": 155.88,
+        "h": 17.226000000000003
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "> 2026-12-13  PUSH     N.jha.__  ",
+      "fontKey": "monoMedium",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#8B97A6",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 72,
+        "y": 233.978,
+        "w": 367.9200000000002,
+        "h": 17.262
+      },
+      "paddingOverride": 8
+    },
+    {
+      "file": "log.svg",
+      "text": "pushed to main",
+      "fontKey": "monoRegular",
+      "fontSize": 18,
+      "kind": "live-text",
+      "fg": "#ECE8E1",
+      "bg": "#151F2B",
+      "container": {
+        "x": 40,
+        "y": 10,
+        "w": 1120,
+        "h": 280
+      },
+      "box": {
+        "x": 445.9200000000002,
+        "y": 234.014,
         "w": 155.88,
         "h": 17.226000000000003
       },
@@ -5023,7 +5111,7 @@
       },
       "box": {
         "x": 72,
-        "y": 213.146,
+        "y": 255.146,
         "w": 33.839999999999996,
         "h": 13.338000000000001
       },
@@ -5119,7 +5207,7 @@
     },
     {
       "file": "footer.svg",
-      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-13 22:45 UTC",
+      "text": "END OF FILE // NKJ · LAST SYNC 2026-12-14 10:40 UTC",
       "fontKey": "monoMedium",
       "fontSize": 16,
       "kind": "live-text",
